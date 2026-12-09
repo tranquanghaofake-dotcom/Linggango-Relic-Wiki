@@ -73,7 +73,7 @@ function bHash(){const n={};return "#build/"+BS.p+"/"+DFP+"/"+Object.entries(BS.
 function focusKey(){const a=document.activeElement,m=el("main");if(!a||a===document.body||!m||!m.contains(a)||!a.matches(":focus-visible"))return null;
  const sc=a.closest(".bslots,.bpick,.binsp,.bpane,.bbar"),pre=sc?"."+sc.classList[0]+" ":"";
  if(a.id)return ["#"+CSS.escape(a.id)];
- for(const k of ["data-pick","data-rm","data-add","data-preset","data-insp","data-cons","data-evo","data-pgi","data-tab"])if(a.hasAttribute(k)){const q=`[${k}="${CSS.escape(a.getAttribute(k))}"]`;return [pre+q,q]}
+ for(const k of ["data-pick","data-rm","data-add","data-insp","data-cons","data-evo","data-pgi","data-tab"])if(a.hasAttribute(k)){const q=`[${k}="${CSS.escape(a.getAttribute(k))}"]`;return [pre+q,q]}
  return a.matches("a[href]")?[`a[href="${CSS.escape(a.getAttribute("href"))}"]`]:null}
 function keepFocus(fn,pref){const k=focusKey();fn();if(!k)return;const m=el("main"),t=(pref&&pref(m))||k.map(q=>m.querySelector(q)).find(Boolean);if(t&&document.activeElement!==t)t.focus({preventScroll:true})}
 function bSave(pref){history.replaceState(null,"",bHash());keepFocus(buildPage,pref)}
@@ -91,67 +91,8 @@ const RNGEV=[["terramity:lucky_dice",L=>{const p=Math.min(1,.2+.1*L);return T("L
  ["terramity:nullifying_dice",L=>T("Nullifying Dice: cancels {p}% of the damage you would take (10% + 5% per Luck, at most 66%)",{p:pc(Math.min(.66,.1+.05*L))})],
  ["terramity:devils_dice",L=>{const p=Math.min(1,.5+.1*L);return T("Devil's Dice: each roll is a buff {p}% of the time, a debuff {q}%",{p:pc(p),q:pc(1-p)})}]];
 // chance-based curios (dice, coins, "N% chance", random rolls): their odds are not in the stat totals
+// chance-based curios (dice, coins, "N% chance", random rolls): their odds are not in the stat totals
 const RNGRX=/\bdice\b|\bcoin\b|gambl|\d+% chance|chance (?:to|for|rises)|\brandom|\brolls? |luck level/i,bRng=d=>RNGRX.test(d.n+" "+d.fx);
-/* Starter builds. Melee, Ranged, Mage, Summon, Health and Tank: a greedy fill on the measured model (gBuildVal, the Equipment ->
-   Curios scores worn together at the chosen Act): each step takes the curio that raises the whole build most, ladder shares and
-   costs counted; then curios the test cannot see (an unmeasured mechanic) that their text gives this playstyle, best rank first.
-   A curio that adds slots is kept only when the build is better with it. Never: a curio whose text sets a condition on what it gives (low
-   health, night, unarmed: bCtx), one measured to hurt this playstyle, a second Looting Charm (the furthest one covers the rest), a
-   duplicate that does not stack, a third copy, a cost the text states (bDraw). Movement, Utility and Gambler have no measured model: text roles, ranked by rarity, same rules */
-const LOOTRX=/Looting Charm$/,BDRAW=/difficulty by|loses? your (whole )?inventory|no Fairy Bottle|straying over|\d+ health per second|max(imum)? health -9\d%/i;
-// a cost its text states that the test cannot see (harder mobs, losing your items on death, debuffs away from spawn): never in a starter build
-const bDraw=d=>BDRAW.test(d.fx);
-/* a condition only rules a curio out when it governs what the curio gives: "+2 attack damage, +0.2 attack speed; explodes below 30%
-   health" keeps its plain numbers whatever your health (a clause of plain attribute numbers, gPlain, with no condition in it) */
-const bCtx=d=>!!gCtx(d)&&!d.fx.split(";").some(c=>!gCtx({fx:c})&&gPlain({fx:c}));
-function bPreset(role){
- BS.s={};bRingSync("",BS.g);const a=BS.p,fixed=Object.entries(BS.s).flatMap(([k,v])=>v.map(id=>[k,id]));
- const RID=new Set(Object.values(RQRING)),base=D.filter(d=>bAvail(d)&&!d.inv&&bRing(d)&&!RID.has(d.id)&&!bDraw(d));
- const loot=base.filter(d=>LOOTRX.test(d.n)).sort((x,y)=>ORDER.indexOf(y.t)-ORDER.indexOf(x.t)||y.n.length-x.n.length)[0];
- const pool=base.filter(d=>!LOOTRX.test(d.n)||d===loot),M=["ME","RA","MA","SU","HE","TA"].includes(role);
- const vr=M?role:"TA",val=d=>gBuildVal([[gPart(d),1]],vr,a),harm=d=>gPart(d)&&val(d)<-.01;
- const free=(caps,used,d)=>d.sl.find(s=>s in caps&&caps[s]>(used[s]||0))||(caps.Curio>(used.Curio||0)&&d.sl.length?"Curio":null);
- const lad=id=>SK.i[id]&&SK.i[id].l&&SK.i[id].l[0];
- // one fill with the given slot adders worn first: returns the slots and the build's value
- const fill=(adders,last)=>{const caps={...SLOT_BASE},used={},out=[],have=new Set();
-  const put=(k,d)=>{out.push([k,d.id]);used[k]=(used[k]||0)+1;have.add(d.id);const x=slotAdds(d);for(const s in x)caps[s]+=x[s]};
-  for(const [k,id] of fixed){out.push([k,id]);used[k]=(used[k]||0)+1;have.add(id)}
-  for(const d of adders){const k=free(caps,used,d);if(!k)return null;put(k,d)}
-  const two=id=>bStk(id)&&SK.i[id].s!=="u",n=id=>out.filter(x=>x[1]===id).length,ok=d=>(!have.has(d.id)||two(d.id)&&n(d.id)<2)&&free(caps,used,d);
-  const V=()=>{const ids=out.map(x=>x[1]).filter(id=>!RID.has(id)),lf=skLadder(ids);return gBuildVal(ids.map(id=>[gPart(BYID[id]),lf[id]??1]),vr,a)};
-  let cur=V(),seen=0;
-  const luck=d=>{const x=gPart(d)&&gPart(d).at.luck;return !!x&&x[0]+x[1]>0};
-  // a Luck curio adds nothing alone: it is a candidate for what it does to the chance curios worn with it (gBuildVal)
-  const C=M?pool.filter(d=>gPart(d)&&!bCtx(d)&&!Object.keys(slotAdds(d)).length&&(val(d)>.002||luck(d))).map(d=>[d,val(d)]).sort((x,y)=>y[1]-x[1]):[];
-  // lazy greedy: candidates keep their last key (gain to the build + 5% of their own strength, so a build at the model's limits,
-  // where little adds anything, still takes the strongest curios); only the top one is measured again. A curio that would lower
-  // the build is never taken
-  const grow=()=>{const q=C.map(x=>[x[0],1.05*x[1],x[1]]);
-   while(q.length){const [d,,s0]=q[0];if(!ok(d)){q.shift();continue}
-    const k=free(caps,used,d);put(k,d);const g=V()-cur,key=g+.05*s0;out.pop();used[k]--;if(!n(d.id))have.delete(d.id);
-    if(q.length>1&&key<q[1][1]-1e-9){q[0][1]=key;q.sort((x,y)=>y[1]-x[1]);continue}
-    if(g<-5e-4||g<=.002&&s0<=.002){q.shift();continue}put(k,d);cur+=g;if(!two(d.id)||n(d.id)>=2)q.shift()}};
-  // the final fill only: swap a worn curio for one not worn while that adds 0.5% or more (greedy picks can block a better pair)
-  const polish=()=>{for(let r=0;r<3;r++){let moved=false;
-   for(let i=0;i<out.length;i++){const [k,id]=out[i],d0=BYID[id];if(i<fixed.length||!gPart(d0)||Object.keys(slotAdds(d0)).length)continue;let bg=.005,bd=null;
-    for(const [d] of C){if(d.id===id||!bFits(d,k)||have.has(d.id)&&!(two(d.id)&&n(d.id)<2))continue;out[i]=[k,d.id];const g=V()-cur;out[i]=[k,id];if(g>bg){bg=g;bd=d}}
-    if(bd){out[i]=[k,bd.id];if(!n(id))have.delete(id);have.add(bd.id);cur+=bg;moved=true}}
-   if(!moved)break}};
-  if(M){grow();if(last){polish();grow()}}
-  // then what the test cannot see: unmeasured (or measured as nothing, with more than numbers in its text), given this role by its text
-  const fits=d=>role==="RNG"?bRng(d):d.ro.includes(role),unseen=d=>!gPart(d)||Math.abs(val(d))<=.002&&!gPlain(d);
-  const rest=pool.filter(d=>fits(d)&&(!M||unseen(d))&&!bCtx(d)&&!harm(d)&&!Object.keys(slotAdds(d)).length&&!/[−-]\s*\d+\s*%\s*max(imum)? health|max(imum)? health\s*[−-]/i.test(d.fx))
-   .sort((x,y)=>(role==="RNG"?(/dice|coin|gambl/i.test(y.n)-/dice|coin|gambl/i.test(x.n))*2+(y.mt.includes("l:Luck")-x.mt.includes("l:Luck")):0)||y.r-x.r||(+y.sc||0)-(+x.sc||0));
-  const lads=new Set(out.map(x=>lad(x[1])).filter(Boolean));
-  for(const d of rest){if(have.has(d.id)||lads.has(lad(d.id)))continue;const k=free(caps,used,d);if(!k)continue;put(k,d);seen++;if(lad(d.id))lads.add(lad(d.id))}
-  if(loot&&!have.has(loot.id)){const k=free(caps,used,loot);if(k)put(k,loot)}
-  return {out,v:cur+.003*seen}};
- // slot adders: try each, keep the one that helps most, until none helps (a relic adder counts its lowest roll)
- const adds=pool.filter(d=>Object.keys(slotAdds(d)).length&&!bCtx(d)&&!harm(d));let take=[],best=fill([]);
- for(;;){let pick=null;for(const d of adds){if(take.includes(d))continue;const r=fill([...take,d]);if(r&&r.v>best.v+1e-4&&(!pick||r.v>pick[1].v))pick=[d,r]}
-  if(!pick)break;take.push(pick[0]);best=pick[1]}
- best=fill(take,1)||best;BS.s={};for(const [k,id] of best.out)(BS.s[k]=BS.s[k]||[]).push(id);
- bSave()}
 function bOpts(k,q){
  const eq=new Set(Object.values(BS.s).flat());q=(q||"").toLowerCase();
  return D.filter(d=>bFits(d,k)&&bAvail(d)&&!(eq.has(d.id)&&SK.i[d.id]?.s==="u")&&(!q||d.n.toLowerCase().includes(q)||d.fx.toLowerCase().includes(q)||d.m.toLowerCase().includes(q)))
@@ -203,7 +144,6 @@ ${rng.length?`<p class="note">${TN(rng.length,"{n} chance-based curio in this bu
  el("main").innerHTML=`${crumb(T("Build planner"))}${room("armory",uq.map(id=>rCurio(BYID[id])),{head:`<h1>${T("Build planner")}</h1>
 <p class="lede">${T("Pick the furthest Act you've reached, then fill your curio slots. Slot counts are the base pack's player slots; curios that add slots raise them, and the Curio slot takes any accessory.")} ${NOHOVER?T("Tap any curio to see its recipe tree, and use × to take it off."):T("Hover any curio for its tooltip; click it to see its recipe tree, and use × to take it off.")}</p>`,min:8,cols:8,label:T("Your build")})}
 <div class="bbar"><label>${T("Progress")} <select id="bp">${ORDER.map(a=>`<option value="${a}"${a===BS.p?" selected":""}>${esc(actL(a))}${a?" · "+esc(T(ACT[a][1])):""}</option>`).join("")}</select></label>
-<span class="bpre">${T("Starter build:")} ${Object.entries(ROLE).map(([k,v])=>`<button class="chip" data-preset="${k}">${T(v)}</button>`).join("")}<button class="chip" data-preset="RNG" title="${T("Dice, coins and other chance-based curios, with the Luck curios that raise their odds")}">${T("Gambler")}</button></span>
 <span class="bact"><button class="chip" id="bcopy">${T("Copy link")}</button><button class="chip" id="bclr">${T("Clear")}</button></span></div>
 <div class="bbar brg" role="group" aria-label="${T("Starter rings")}"><span class="bpre brs">${T("Ring worn:")} ${[["",T("None")],["C",T("Curses")],["V",T("Virtues")],["CV",T("Both")]].map(([k,v])=>`<button class="chip" data-ring="${k}" aria-pressed="${BS.g===k}">${v}</button>`).join("")}</span><span class="note">${BS.g==="CV"?T("Both rings take both Ring slots."):BS.g?T("The ring takes one Ring slot."):T("No Starter ring: curios that need the Ring of the Seven Curses or Virtues are dimmed.")}</span></div>
 ${noRing.length?`<p class="bwarn">${TN(noRing.length,"{n} curio needs a Starter ring you have not chosen (dimmed): {names}.","{n} curios need a Starter ring you have not chosen (dimmed): {names}.",{names:noRing.map(id=>esc(TD(BYID[id].n))).join(", ")})}</p>`:""}
@@ -226,8 +166,7 @@ ${bPaneHtml(pages)}</aside></div>`;
    bSave(shut?m=>[...m.querySelectorAll(`.bslots [data-rm="${CSS.escape(k+"|"+id)}"]`)].pop()||m.querySelector(`.bslots [data-pick="${CSS.escape(k)}"]`):null)}};
  bPaneWire();
  el("main").querySelector(".brg").onclick=e=>{const b=e.target.closest("[data-ring]");if(b){const o=BS.g;BS.g=b.dataset.ring;bRingSync(o,BS.g);hideTip();bSave()}};
- el("main").querySelector(".bpre:not(.brs)").onclick=e=>{const b=e.target.closest("[data-preset]");if(b){BPICK=null;bPreset(b.dataset.preset)}};
-}
+ }
 
 // ACTS row (old guide table) for each Keeper
 var BOSS_ACT={iron_colossus:1,goblin_lord:2,arion:3,eldorath:4,zoranth_forgotten:5,elvenite_paladin:6,vaedric:7,discord:8,sanghor:9,zoranth_newborn:10,nyxaris:11};
@@ -642,9 +581,9 @@ function mechPage(){
 <div class="tw rtw"><table class="rtab"><thead><tr><th>${T("Result")}</th><th>${T("Type")}</th><th>${T("Activation item")}</th><th>${T("Ingredients (on pedestals)")}</th><th>${T("Soul")}</th><th>${T("Also needs")}</th></tr></thead><tbody id="rtb">${G.rituals.slice(0,RMAX).map(rowH).join("")}</tbody></table></div><div id="rmore"></div>
 </section>`,
  ae2:()=>`<section class="s" id="m-ae2"><h2>${T("AE2 storage")}</h2>
-<p>${T("Applied Energistics 2 (15.4.11) with AE2 Things, AE2 Wireless Terminals and Insert/Export Card, plus the add-ons MEGA Cells (2.4.6), ExtendedAE (1.4.21) and Applied Flux (1.3.7). In Linggango its later parts open with the Keepers:")}</p>
+<p>${T("Applied Energistics 2 (15.4.12) with AE2 Things, AE2 Wireless Terminals and Insert/Export Card, plus the add-ons MEGA Cells (2.4.6), ExtendedAE (1.4.21) and Applied Flux (1.3.7). Since 6.6.7 none of it is locked behind a Keeper. The table is what the Classic Locks option on the difficulty screen still locks:")}</p>
 <div class="tw"><table><tr><th>${T("Opens at")}</th><th>${T("AE2 parts that unlock")}</th></tr>${gates()}</table></div>
-<p class="note">${T("Since 6.6.6 (boss locks loosened) the ME Controller, Drive, Chest, 1k–16k cells, crafting and wireless terminals are open from the start; of AE2's own parts only 64k cells, the ME DISK line, spatial and quantum parts wait for {a}, and 256k for {b}. The add-ons are gated too: most ExtendedAE and Applied Flux parts at {a}, MEGA Cells from its 1M cells at {c} up to 64M and 256M at {d} (its Cell Dock at {e}).",{a:act(6),b:act(7),c:act(8),d:act(11),e:act(4)})}</p>
+<p class="note">${T("Without Classic Locks (the default) every part above can be crafted and used from the start.")}</p>
 ${typeof ROOMT!=="undefined"&&ROOMT.ae2_item_storage_cell_1k?slotRow([["1k",0],["4k",0],["16k",0],["64k",6],["256k",7]].map(([c,a])=>({h:"#mechanics",i:`<img alt="" src="data:image/png;base64,${ROOMT["ae2_item_storage_cell_"+c]}">`,n:a?T("{c} ME Storage Cell: from {act}",{c,act:actL(a)}):T("{c} ME Storage Cell: open from the start",{c}),l:c+(a?" · "+esc(ACT[a][0]):"")})),T("ME storage cells")):""}
 <h3>${T("Getting started")}</h3>
 <div class="flow">

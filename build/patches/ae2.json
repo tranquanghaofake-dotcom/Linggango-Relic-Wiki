@@ -3,6 +3,42 @@
 "4": [
 "ME Cell Dock"
 ],
+"5": [
+"16k Crafting Storage",
+"16k ME Chemical Storage Cell",
+"16k ME Fluid Storage Cell",
+"16k ME Item Storage Cell",
+"16k ME Storage Component",
+"16k Portable Chemical Cell",
+"16k Portable Fluid Cell",
+"16k Portable Item Cell",
+"1k Crafting Storage",
+"1k ME Chemical Storage Cell",
+"1k Portable Chemical Cell",
+"4k Crafting Storage",
+"4k ME Chemical Storage Cell",
+"4k Portable Chemical Cell",
+"Chemical P2P Tunnel",
+"Crafting Card",
+"Crafting Co-Processing Unit",
+"Crafting Monitor",
+"Crafting Unit",
+"ME Chemical Cell Housing",
+"ME Controller",
+"ME P2P Tunnel",
+"ME Pattern Access Terminal",
+"ME Pattern Encoding Terminal",
+"ME Pattern Provider",
+"ME Wireless Access Point",
+"Magnet Card",
+"Matter Cannon",
+"Molecular Assembler",
+"Not So Mysterious Cube",
+"Wireless Crafting Terminal",
+"Wireless Pattern Access Terminal",
+"Wireless Pattern Encoding Terminal",
+"Wireless Terminal"
+],
 "6": [
 "16M ME Energy Storage Component",
 "16M ME FE Storage Cell",
@@ -199,8 +235,7 @@
 "64M Portable Chemical Cell",
 "64M Portable Fluid Cell",
 "64M Portable Item Cell",
-"64M Portable Source Cell",
-"Creative ME Chemical Cell"
+"64M Portable Source Cell"
 ]
 },
 "cells": [

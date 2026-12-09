@@ -5654,9 +5654,19 @@
 "Left click to shoot a Sandstorm"
 ]
 },
+"cataclysm:astrape": {
+"tip": [
+"Right click to shoot a Lightning Spear"
+]
+},
 "cataclysm:bloom_stone_pauldrons": {
 "tip": [
 "Press the %s to fire amethyst clusters around you that damage entities."
+]
+},
+"cataclysm:ceraunus": {
+"tip": [
+"You can Throw the Anchor"
 ]
 },
 "cataclysm:cursed_bow": {
@@ -5812,6 +5822,11 @@
 "(FYI, this is a pickaxe)"
 ]
 },
+"cataclysm:meat_shredder": {
+"tip": [
+"Right-click damages entities in front (i-frame ignore)"
+]
+},
 "cataclysm:monstrous_helm": {
 "fx": [
 {
@@ -5819,7 +5834,7 @@
 "level": 1,
 "name": "Monstrous",
 "ticks": 200,
-"when": "worn",
+"when": "carried",
 "who": "self"
 }
 ],
@@ -5830,6 +5845,12 @@
 "cataclysm:soul_render": {
 "tip": [
 "You can Rush of Render"
+]
+},
+"cataclysm:tidal_claws": {
+"tip": [
+"Right click to fire a grappling hook",
+"Left click to shoot a tentacle that damages entities"
 ]
 },
 "cataclysm:void_forge": {
@@ -6337,10 +6358,40 @@
 ]
 },
 "goety_revelation:bow_of_revelation": {
+"fx": [
+{
+"effect": "goety_revelation:doom",
+"level": 20,
+"name": "Doom",
+"ticks": 400,
+"when": "release",
+"who": "self"
+},
+{
+"effect": "minecraft:slowness",
+"level": 5,
+"name": "Slowness",
+"ticks": null,
+"when": "release",
+"who": "self"
+}
+],
 "tip": [
 "The Lord said,",
 "\"I loathe the flamboyant swords.\"",
 "\"From then on, raise the bows to carry out the Crusade.\""
+]
+},
+"goety_revelation:ender_keeper_sword": {
+"fx": [
+{
+"effect": "goety_revelation:void_touched",
+"level": 2,
+"name": "Void Touched",
+"ticks": 100,
+"when": "hit",
+"who": "target"
+}
 ]
 },
 "goety_revelation:spectre_boots": {
@@ -6358,6 +6409,19 @@
 "Immunity to Blindness and Darkness effects"
 ]
 },
+"goety_revelation:spectre_whip": {
+"fx": [
+{
+"chance": 0.25,
+"effect": "goety_revelation:counterspell",
+"level": 4,
+"name": "Counterspell",
+"ticks": 60,
+"when": "hit",
+"who": "target"
+}
+]
+},
 "goety_revelation:spider_boots": {
 "tip": [
 "Immunity to Fall Damage"
@@ -6372,6 +6436,28 @@
 "tip": [
 "Night Vision",
 "Immunity to Blindness"
+]
+},
+"goety_revelation:venomous_spider_whip": {
+"fx": [
+{
+"chance": 0.35,
+"effect": "goety_revelation:acid_venom",
+"level": 5,
+"name": "Acid Venom",
+"ticks": 80,
+"when": "hit",
+"who": "target"
+},
+{
+"chance": 0.087,
+"effect": "goety_revelation:acid_venom",
+"level": 4,
+"name": "Acid Venom",
+"ticks": 60,
+"when": "hit",
+"who": "target"
+}
 ]
 },
 "goetyawaken:claymore": {
@@ -6515,6 +6601,13 @@
 "Attacks ignore armor, enchantments, and resistances",
 "Killing mobs produces more Delight drops",
 "Right-click to harvest crops and produce more drops"
+]
+},
+"goetydelight:apocalyptium_popsicle": {
+"tip": [
+"Your attacks gain piercing power",
+"\"And, behold, I come quickly; and my reward is with me, to give every man according as his work shall be.\"",
+"— Revelation 22:12"
 ]
 },
 "goetydelight:stone_sword_skewer": {
@@ -7350,6 +7443,67 @@
 "primitive_mobs:goblin_mace": {
 "tip": [
 "Damages armour quickly, whatever it is made of"
+]
+},
+"roacw:auric_tesla_cuirass": {
+"tip": [
+"\"After finding all of the components to forge such a masterpiece, this armor makes you feel unstoppable, as if the entire world will bow to you.\"",
+"On damage that would cause the player to die, revive with 5 hearts and grant the Auric Charge effect. [⌛ CD: 5m]",
+"On [%s] press, dash forward, dealing high damage and spawning 8 God Killer Darts, along with gaining some of the damage back as health. [⌛ CD: 1m]"
+]
+},
+"roacw:belladonna_spirit_staff": {
+"tip": [
+"\"Who knew such cute spirits could be so fierce?\""
+]
+},
+"roacw:corvid_harbinger_staff": {
+"tip": [
+"\"Nevermore.\""
+]
+},
+"roacw:defiled_greatsword": {
+"tip": [
+"\"Not an exact replica of the Tyrant's blade, but an impressive weapon regardless.\""
+]
+},
+"roacw:earth_splitter": {
+"tip": [
+"\"The Earthen Paladins entrusted you with you with this weapon to do good for the world. Do not let them down.\""
+]
+},
+"roacw:earthen_paladin_chestplate": {
+"tip": [
+"\"As a member of the Earthen Paladins, you praise the highest point of the heavens, from the lowest points of the world.\"",
+"On [%s] press, create a pulse around yourself that grants 50%% more armor, but reduces your speed by 30%%. Allies nearby gain 25%% armor. [⌛ CD: 5m]"
+]
+},
+"roacw:endo_hydra_staff": {
+"tip": [
+"\"You don't know why, but you feel an odd protective feeling from the Hydra...\""
+]
+},
+"roacw:fearmonger_platemail": {
+"tip": [
+"\"From your journey, you learn that power comes in numbers, and that power strikes fear in even the toughest of warriors. So, why not bring your own numbers?\""
+]
+},
+"roacw:high_ruler_sword": {
+"tip": [
+"\"A mysteriously familiar blade...\""
+]
+},
+"roacw:mars_engine": {
+"tip": [
+"\"Putting on this armor, you feel the very programming of XG-07 Mars knocking at the back of your head, just waiting for a moment to take over once more...\"",
+"The wearer is granted infinite creative flight.",
+"Upon activation with [%s], manifest the Railgun and Energy Cannon of Mars, Draedon's greatest creation to date. The former preforms a series of attacks with it's chainsaw, and the latter fires Energy Beams."
+]
+},
+"roacw:plaguebringer_frame": {
+"tip": [
+"\"Wearing the armor made from the remains of a Plaguebringer, you begin to feel as if the Plague itself is corrupting your very mind, but at the same time, making you stronger than ever...\"",
+"On [%s] press, activate your armor, which enables flying with your jet boosters which acts as creative flight. [⌛ CD: 5m]"
 ]
 },
 "saintsdragons:blood_tempest_katana": {
@@ -9052,7 +9206,7 @@
 "too_many_bows:crimson_nexus": {
 "fx": [
 {
-"heal": 1.0,
+"heal": null,
 "when": "carried",
 "who": "self"
 }
@@ -9111,9 +9265,14 @@
 "fx": [
 {
 "effect": "minecraft:health_boost",
-"level": 2,
+"level": null,
 "name": "Health Boost",
-"ticks": 100,
+"ticks": null,
+"when": "carried",
+"who": "self"
+},
+{
+"heal": null,
 "when": "carried",
 "who": "self"
 }
@@ -9223,28 +9382,6 @@
 }
 ]
 },
-"traveloptics:flames_of_eldritch_level_three": {
-"fx": [
-{
-"chance": 0.6,
-"effect": "traveloptics:blazing_brand",
-"level": null,
-"name": "Blazing Brand",
-"ticks": 100,
-"when": "hit",
-"who": "target"
-},
-{
-"chance": 0.6,
-"effect": "traveloptics:blazing_brand",
-"level": 1,
-"name": "Blazing Brand",
-"ticks": 100,
-"when": "hit",
-"who": "target"
-}
-]
-},
 "traveloptics:forlorn_harbinger_boots": {
 "fx": [
 {
@@ -9325,16 +9462,15 @@
 }
 ]
 },
-"traveloptics:harbingers_wrath_level_three": {
+"traveloptics:gauntlet_of_extinction_level_one": {
 "fx": [
 {
-"chance": 0.2,
-"effect": "traveloptics:stun",
-"level": 1,
-"name": "Stun",
-"ticks": 60,
+"effect": "traveloptics:spirit_damage_helper",
+"level": null,
+"name": "Spirit Damage",
+"ticks": 12,
 "when": "hit",
-"who": "target"
+"who": "self"
 }
 ]
 },
@@ -9393,7 +9529,7 @@
 }
 ]
 },
-"traveloptics:the_obliterator_level_three": {
+"traveloptics:the_obliterator_level_one": {
 "fx": [
 {
 "chance": 0.45,

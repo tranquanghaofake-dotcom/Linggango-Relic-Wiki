@@ -4,7 +4,7 @@ KubeJS removals taken out. Usage: goety.py W out.json"""
 import json, re, sys, zipfile, glob, base64, collections, os
 W, OUT = sys.argv[1], sys.argv[2]
 M = W + "/pack/mods/"
-JARS = [os.path.basename(glob.glob(M + p)[0]) for p in ("goety-2*.jar", "GoetyRevelation-*.jar", "goety_cataclysm-*.jar", "goetydelight-*.jar", "goetyhostility-*.jar", "goetyawaken-*.jar") if glob.glob(M + p)]
+JARS = [os.path.basename(glob.glob(M + p)[0]) for p in ("goety-2*.jar", "GoetyRevelation-*.jar", "goety_cataclysm-*.jar", "goetydelight-*.jar", "goetyhostility-*.jar", "[Gg]oety[Aa]waken-*.jar") if glob.glob(M + p)]
 lang = json.load(open(W + "/lang.json"))
 for m in re.finditer(r"renameItem\('([^']+)',\s*'([^']+)'\)", open(W + "/pack/src/overrides/kubejs/client_scripts/lang.js").read()): lang[m.group(1)] = m.group(2)
 ent = {}

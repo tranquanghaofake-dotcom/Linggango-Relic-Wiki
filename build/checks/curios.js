@@ -13,9 +13,9 @@ for (const id of Object.keys(E.allow)) if (!E.sets[id]) bad.push('curio_eff_reci
   for (const d of D) if (d.gr) { const miss = d.gr.c.filter(c => c && c[0] && !IC[c[0]] && !BIMG[c[0]] && !NP[c[0]]);
     for (const c of miss) bad.push(`grid ingredient without a picture: ${c[0]} in ${d.id}`);
     if (miss.length && /class="ph" data-id/.test(tipRecipe(d))) bad.push('tooltip grid draws a placeholder: ' + d.id); } }
-// ui-desktop-21: Ring of Ultimate Luxury is the KubeJS recipe: Fortune books in both C cells, the Tau Oil corners empty
+// ui-desktop-21: Ring of Ultimate Luxury is the KubeJS recipe: Fortune books in both C cells; the Tau Oil corners since 6.6.9 (kubejs enigmaticlegacy/recipes.js)
 { const c = (BYID['enigmaticaddons:avarice_ring']?.gr?.c || []).map(x => x && x[0]);
-  if (c[3] !== 'minecraft:enchanted_book' || c[5] !== 'minecraft:enchanted_book' || c[0] || c[2]) bad.push('avarice_ring grid ' + JSON.stringify(c)); }
+  if (c[3] !== 'minecraft:enchanted_book' || c[5] !== 'minecraft:enchanted_book' || c[0] !== 'bloodmagic:tauoil' || c[2] !== 'bloodmagic:tauoil') bad.push('avarice_ring grid ' + JSON.stringify(c)); }
 // data-curios-01: Brutality's automatic attribute lines name the attribute the modifier changes (CM, measured), with its sign; no '+-'
 { const DYN = {'brutality:eye_of_the_dragon': 1, 'brutality:fury_band': 1, 'brutality:heart_of_wrath': 1};
   for (const d of D) { if (d.st.some(x => typeof x === 'string' && x.includes('+-'))) bad.push('stat line with +-: ' + d.id);

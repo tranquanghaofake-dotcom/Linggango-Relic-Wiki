@@ -71,7 +71,7 @@ const { chromium } = require('playwright'), path = require('path');
       if (n < 15) bad.push(`focus on #pn-0 is invisible: ${n} pixels change`); } }
   // a11y-perf-04: keyboard focus survives the planner's redraws
   { await nav(P, '#build', 800);
-    for (const s of ['[data-preset]', '#bclr', '[data-preset]', '.bslots [data-rm]']) {   // the last: a preset can overfill a slot, so no + appears if (!await P.$(s)) { bad.push('#build: no ' + s); continue; }
+    for (const s of ['[data-pick]', '#bclr', '[data-pick]']) {
       await P.focus(s); await P.keyboard.press('Enter'); await P.waitForTimeout(150);
       if (!await P.evaluate(() => document.activeElement !== document.body && document.getElementById('main').contains(document.activeElement))) bad.push('#build: Enter on ' + s + ' drops focus to body'); } }
   // Mechanics stays light (under 5,000 nodes, no task over 200 ms) and its ritual filter finds what the data has (a11y-perf)
@@ -126,13 +126,13 @@ const { chromium } = require('playwright'), path = require('path');
     await nav(p, '#home', 300); if (k === 'lgw-recent') await nav(p, '#i5', 300);
     if (errs.length > n || !r.h1 || !r.open || !await p.$('#main h1')) bad.push(`storage ${k}=${v}: errors ${errs.slice(n).join('; ')} h1 ${r.h1} open ${r.open}`);
     await c.close(); }
-  // gear-logic-combat-13: a share link with items it cannot place says so; a preset's own link does not
+  // gear-logic-combat-13: a share link with items it cannot place says so; a link the planner made itself does not
   { const [c, p] = await open('#home'); const dfp = await p.evaluate(() => DFP);
     for (const tail of ['b10n', 'zzz|b2']) { await p.goto(URL + '#build/12/' + dfp + '/' + tail); await p.reload(); await drawn(p); await p.waitForTimeout(300);
       if (!await p.evaluate(() => [...document.querySelectorAll('.bpane .note')].some(x => /could not be placed/.test(x.textContent)))) bad.push('#build/…/' + tail + ': dropped-items note missing'); }
-    await p.goto(URL + '#build'); await p.reload(); await drawn(p); await p.click('[data-preset]'); const h = await p.evaluate(() => location.hash);
+    await p.goto(URL + '#build'); await p.reload(); await drawn(p); await p.click('[data-pick]'); await p.click('.bopi'); await p.click('[data-add]'); const h = await p.evaluate(() => location.hash);
     await p.goto(URL + '#home'); await p.goto(URL + h); await p.reload(); await drawn(p); await p.waitForTimeout(300);
-    if (await p.evaluate(() => [...document.querySelectorAll('.bpane .note')].some(x => /could not be placed|different wiki version/.test(x.textContent)))) bad.push('preset share link shows a dropped/stale note');
+    if (await p.evaluate(() => [...document.querySelectorAll('.bpane .note')].some(x => /could not be placed|different wiki version/.test(x.textContent)))) bad.push('own share link shows a dropped/stale note');
     await c.close(); }
   // translated search: the header box finds a curio by the name the reader sees, by its English name and (vi, ru, pt, es) typed without accents; the overlay speaks the language, and English keeps its own words
   { const [c, p] = await open('#');
@@ -161,7 +161,7 @@ const { chromium } = require('playwright'), path = require('path');
   for (const w of [375, 800]) { const [c, p] = await open('#build', { viewport: { width: w, height: 740 }, hasTouch: true, isMobile: w === 375 });
     const io = s => p.evaluate(s => { const r = document.querySelector(s)?.getBoundingClientRect(); return !!r && r.bottom > 0 && r.top < innerHeight; }, s);
     await p.tap('[data-pick=Head]'); await p.waitForTimeout(200); if (!await io('.bpick')) bad.push(`#build ${w}px: .bpick off screen after tapping +`);
-    await p.tap('[data-preset]'); await p.tap('.bslots [data-insp]'); await p.waitForTimeout(200); if (!await io('.binsp')) bad.push(`#build ${w}px: .binsp off screen after inspecting`);
+    await p.tap('.bopi'); await p.waitForTimeout(200); if (!await io('.binsp')) bad.push(`#build ${w}px: .binsp off screen after inspecting`);
     await c.close(); }
   // phone-19: on a touch screen (the tooltip is off under hover:none) no visible lede, note or paragraph says to hover
   { const [c, p] = await open('#home', { viewport: { width: 375, height: 800 }, hasTouch: true, isMobile: true });

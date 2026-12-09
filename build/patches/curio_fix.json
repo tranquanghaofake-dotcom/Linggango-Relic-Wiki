@@ -99,5 +99,129 @@
    "Brush suspicious blocks at Desert Pyramid (2%); Brush suspicious blocks at Desert Well (2%); Brush suspicious blocks at Ocean Ruin Cold (2%); Dropped by +3 other sources.",
    "Also in vanilla chests (Unique Accessories' own loot, chance from the pack config): Desert Pyramid 15%."
   ]
- }
+ },
+ "confluence:molten_quiver": {
+  "n": "Molten Quiver",
+  "m": "Terra Curio",
+  "sl": [
+   "Accessory"
+  ],
+  "a": 3,
+  "g": "Craft",
+  "fx": "+15% arrow damage; arrows set targets on fire for 5 s; +5% damage to burning targets; 20% chance not to consume arrows",
+  "src": [
+   "Craft at a Crafting Table from Netherite Scrap, Magma Cream, Blaze Rod, Shadow Dust and Magic Quiver.",
+   "Hardest ingredient: Netherite Scrap — found in the Nether."
+  ],
+  "k": 1,
+  "st": [
+   "Arrow damage: 1.15",
+   "On fire bonus: 1.05",
+   "Fire duration: 5",
+   "Save arrow chance: 20%",
+   "Ranged damage: 0.1",
+   "Ranged velocity: 0.2",
+   "Lights attacked enemies on fire",
+   "Increases arrow damage by +…%",
+   "Deals +…% increased damage to ignited enemies",
+   "+…% Chance to not consume arrows"
+  ],
+  "nw": 0,
+  "tg": [
+   "pack",
+   "pack",
+   "pack",
+   "pack",
+   "pack",
+   "pack",
+   "tooltip",
+   "tooltip",
+   "tooltip",
+   "tooltip"
+  ],
+  "uid": [],
+  "t": 5,
+  "r": 3,
+  "sc": 2.139,
+  "ac": 5.0,
+  "pw": 1.5,
+  "gp": 3.38,
+  "why": [
+   "Netherite Scrap also drops from level 3+ tank-trait mobs while you wear the Unpolished Looting Charm (L2 Hostility), from Act III on. That trait level is rare early, so only the earliest act moves."
+  ],
+  "pwy": [],
+  "ro": [
+   "RA"
+  ],
+  "mt": [
+   "e:Fire"
+  ],
+  "br": 3,
+  "src0": "Crafting Table: Netherite Scrap, Magma Cream, Blaze Rod, Shadow Dust, Magic Quiver · key item: Netherite Scrap (Nether material)",
+  "sr": [
+   "Molten_Quiver.Arrow_Damage = 1.15",
+   "Molten_Quiver.On_Fire_Bonus = 1.05",
+   "Molten_Quiver.Fire_Duration = 5",
+   "Molten_Quiver.Save_Arrow_Chance = 0.2",
+   "Molten Quiver.rangedDamage = 0.1",
+   "Molten Quiver.rangedVelocity = 0.2",
+   0,
+   0,
+   0,
+   0
+  ],
+  "pr": 0,
+  "sca": 0,
+  "ig": [
+   "Rare",
+   "#55FFFF"
+  ],
+  "gr": {
+   "c": [
+    [
+     "minecraft:netherite_scrap",
+     ""
+    ],
+    [
+     "minecraft:magma_cream",
+     ""
+    ],
+    [
+     "minecraft:blaze_rod",
+     ""
+    ],
+    [
+     "minecraft:magma_cream",
+     ""
+    ],
+    [
+     "confluence:magic_quiver",
+     ""
+    ],
+    [
+     "minecraft:magma_cream",
+     ""
+    ],
+    [
+     "moreartifacts:shadow_dust",
+     ""
+    ],
+    [
+     "minecraft:magma_cream",
+     ""
+    ],
+    [
+     "minecraft:netherite_scrap",
+     ""
+    ]
+   ],
+   "h": 3,
+   "l": 0,
+   "n": 1,
+   "st": "Crafting Table",
+   "w": 3
+  },
+  "grx": 1
+ },
+ "moreartifacts:molten_quiver": null
 }
