@@ -1381,6 +1381,15 @@ const KEEPERS=()=>{const ks=ORDER.map(a=>PB[a]).filter(Boolean);const i=ks.index
 function changesPage(){
  document.title=T("Changes")+" · Linggango Wiki";
  el("main").innerHTML=`${crumb(T("Changes"))}${room("vault",[],{head:`<h1>${T("Changes")}</h1><p class="lede">${T("What's new on the wiki, newest first.")}</p><p class="visits" hidden title="${esc(T("Counted by GoatCounter, without cookies. The number updates every few hours."))}">${T("Page views so far")} <b></b></p>`})}
+<section class="s" id="c-2026-12-09"><h2>${T("December 9, 2026")}</h2>
+<h3 class="ck add">${T("Added")}</h3><ul>
+<li>${T("<b>Pack 6.6.9:</b> the wiki now follows the 6.6.9 server pack: 2243 pieces of gear, 763 spells and 1007 status effects, with the 38 new effects tested in game, and the Keeper caps of Apollyon and the Ice Hermit.")}</li>
+</ul>
+<h3 class="ck chg">${T("Changed")}</h3><ul>
+<li>${T("<b>Locks:</b> since 6.6.7 the Keeper locks are looser, and the Applied Energistics 2 page says so. Nothing there is locked by default; the table shows what the Classic Locks option on the difficulty screen still locks.")}</li>
+<li>${T("<b>Molten Quiver:</b> the pack now crafts the Terra Curio one, so it is listed as a craftable curio and the More Artifacts copy is listed as unobtainable.")}</li>
+<li>${T("<b>Build planner:</b> the starter builds are gone. You pick the curios yourself, and the rings, Luck and chance curios work as before.")}</li>
+</ul></section>
 <section class="s" id="c-2026-11-18"><h2>${T("November 18, 2026")}</h2>
 <h3 class="ck add">${T("Added")}</h3><ul>
 <li>${T("<b>Spells:</b> a library of every spell in the pack's four spell systems (Iron's Spells, Goety, Ars Nouveau and Brutality), 708 in all, with search, filters, the numbers the mods and the pack's config give each spell, what makes it stronger, and a clip from the game for 637 of them. A spell with no clip says why.")}</li>
