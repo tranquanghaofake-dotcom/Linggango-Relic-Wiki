@@ -451,24 +451,6 @@
 "create:netherite_diving",
 "create:netherite_backtank"
 ]
-},
-"immersive_armors:robe": {
-"n": "Robe",
-"from": [
-"immersive_armors:robe_helmet",
-"immersive_armors:robe_chestplate",
-"immersive_armors:robe_leggings",
-"immersive_armors:robe_boots"
-]
-},
-"bloodmagic:living": {
-"n": "Living",
-"from": [
-"bloodmagic:livinghelmet",
-"bloodmagic:livingplate",
-"bloodmagic:livingleggings",
-"bloodmagic:livingboots"
-]
 }
 }
 }

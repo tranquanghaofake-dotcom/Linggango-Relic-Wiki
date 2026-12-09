@@ -100,7 +100,8 @@ PACK = {"cataclysm:ignis": cata("Ignis", "IgnisDamageCap"), "cataclysm:ender_gua
         "bosses_of_mass_destruction:lich": bomd("lichConfig"), "bosses_of_mass_destruction:obsidilith": bomd("obsidilithConfig"),
         "bosses_of_mass_destruction:gauntlet": bomd("gauntletConfig"), "bosses_of_mass_destruction:void_blossom": bomd("voidBlossomConfig"),
         "irons_spellbooks:fire_boss": [("hp", "add", ("irons_spellbooks-server.toml", "Tyros", "additionalHealth")), ("dmg", "add", ("irons_spellbooks-server.toml", "Tyros", "additionalAttackDamage"))],
-        "goety_revelation:apollyon": [("hp", "set", ("goety_revelation.toml", "apollyon_health"))],
+        "goety_revelation:apollyon": [("hp", "set", ("goety_revelation.toml", "apollyon_health")), ("cap", "set", ("goety_revelation.toml", "apollyon_hurt_limit"))],
+        "revelationfix:ice_hermit": [("cap", "set", ("revelationfix/revelationfix-entity.toml", "maximumDamagePerHit"))],
         "eeeabsmobs:corpse_warlock": [("hp", "mul", ("eeeabsmobs-common.toml", "Corpse Warlock", "Health Multiplier"))],
         "eeeabsmobs:relic_annihilator": [("hp", "mul", ("eeeabsmobs-common.toml", "Relic Annihilator", "Health Multiplier"))]}
 
@@ -141,6 +142,7 @@ def one(e):
                 # vizierArmor, no lichConfig.attack in the pack): a gap there is fine. Anywhere else it is a wrong key.
                 if path[0] not in (GO, BM): UNRES.append((e, k, path))
                 continue
+            if k == "cap" and how == "set" and v >= 1e6: o.pop("cap", None); got.append("cap off"); continue  # 1,000,000 is the config's top: no cap (6.6.9 set every Cataclysm and Goety cap there)
             if how == "set": o[k] = v
             elif how == "mul": o[k] = o[k] * v if o.get(k) is not None else None
             elif how == "add": o[k] = (o.get(k) or 0) + v

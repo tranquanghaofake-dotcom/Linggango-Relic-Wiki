@@ -170,8 +170,7 @@
 "armor": 12.0,
 "tough": 5.0,
 "kbr": 1.0,
-"cap": 2000.0,
-"src": "pack config cataclysm.toml (hp x6, dmg x3, cap =2000); entity attribute builder (Netherite_Monstrosity_Entity)",
+"src": "pack config cataclysm.toml (hp x6, dmg x3, cap off); entity attribute builder (Netherite_Monstrosity_Entity)",
 "monster": true
 }
 ],
@@ -224,8 +223,7 @@
 "entity": "goety:vizier",
 "hp": 900.0,
 "dmg": 5.0,
-"cap": 20.0,
-"src": "pack config goety/goety-attributes.toml (hp =900, dmg =5, cap =20); entity attribute builder (Vizier) + mod config defaults",
+"src": "pack config goety/goety-attributes.toml (hp =900, dmg =5, cap off); entity attribute builder (Vizier) + mod config defaults",
 "monster": true
 }
 ],
@@ -329,8 +327,7 @@
 "hp": 6660.0,
 "armor": 20.0,
 "kbr": 1.0,
-"cap": 150.0,
-"src": "pack config cataclysm.toml (hp x20, dmg x4, cap =150); entity attribute builder (Ender_Guardian_Entity)",
+"src": "pack config cataclysm.toml (hp x20, dmg x4, cap off); entity attribute builder (Ender_Guardian_Entity)",
 "monster": true
 }
 ],
@@ -342,8 +339,7 @@
 "armor": 12.0,
 "tough": 4.0,
 "kbr": 1.0,
-"cap": 150.0,
-"src": "pack config cataclysm.toml (hp x35, dmg x3.5, cap =150); entity attribute builder (Ancient_Remnant_Entity)",
+"src": "pack config cataclysm.toml (hp x35, dmg x3.5, cap off); entity attribute builder (Ancient_Remnant_Entity)",
 "monster": true
 }
 ],
@@ -444,9 +440,8 @@
 "hp": 600.0,
 "armor": 0.0,
 "kbr": 1.0,
-"dmg": 21.0,
-"cap": 25.0,
-"src": "pack config goety/goety-attributes.toml (hp =600, dmg =21, armor =0, cap =25); entity attribute builder (HostileRedstoneMonstrosity) + mod config defaults",
+"dmg": 25.0,
+"src": "pack config goety/goety-attributes.toml (hp =600, dmg =25, armor =0, cap off); entity attribute builder (HostileRedstoneMonstrosity) + mod config defaults",
 "monster": false
 }
 ],
@@ -481,8 +476,7 @@
 "hp": 90000.0,
 "armor": 10.0,
 "kbr": 1.0,
-"cap": 50000.0,
-"src": "pack config cataclysm.toml (hp x200, dmg x7.5, cap =50000); entity attribute builder (Ignis_Entity)",
+"src": "pack config cataclysm.toml (hp x200, dmg x7.5, cap off); entity attribute builder (Ignis_Entity)",
 "monster": true
 }
 ],
@@ -493,8 +487,7 @@
 "dmg": 63.0,
 "kbr": 0.5,
 "armor": 12.0,
-"cap": 10000.0,
-"src": "pack config cataclysm.toml (hp x30, dmg x7, cap =10000); entity attribute builder (The_Harbinger_Entity)",
+"src": "pack config cataclysm.toml (hp x30, dmg x7, cap off); entity attribute builder (The_Harbinger_Entity)",
 "monster": true
 }
 ],
@@ -505,8 +498,7 @@
 "armor": 10.0,
 "dmg": 75.0,
 "kbr": 1.0,
-"cap": 200.0,
-"src": "pack config cataclysm.toml (hp x25, dmg x5, cap =200); entity attribute builder (The_Leviathan_Entity)",
+"src": "pack config cataclysm.toml (hp x25, dmg x5, cap off); entity attribute builder (The_Leviathan_Entity)",
 "monster": true
 }
 ],
@@ -568,7 +560,7 @@
 "The Obliterator": [
 {
 "entity": "legendary_monsters:the_obliterator",
-"hp": 6750.0,
+"hp": 8250.0,
 "kbr": 1.0,
 "armor": 14.0,
 "tough": 4.0,
@@ -585,8 +577,7 @@
 "tough": 66.0,
 "kbr": 0.75,
 "dmg": 3.0,
-"cap": 50.0,
-"src": "pack config goety/goety-attributes.toml (hp =3333, armor =666, tough =66, cap =50); entity attribute builder (Apostle) + mod config defaults",
+"src": "pack config goety/goety-attributes.toml (hp =3333, armor =666, tough =66, cap off); entity attribute builder (Apostle) + mod config defaults",
 "monster": true
 }
 ],
@@ -608,8 +599,7 @@
 "hp": 31500.0,
 "armor": 10.0,
 "kbr": 1.0,
-"cap": 5000.0,
-"src": "pack config cataclysm.toml (hp x75, dmg x8, cap =5000); entity attribute builder (Maledictus_Entity)",
+"src": "pack config cataclysm.toml (hp x75, dmg x8, cap off); entity attribute builder (Maledictus_Entity)",
 "monster": true
 }
 ],
@@ -620,8 +610,7 @@
 "hp": 2730.0,
 "armor": 12.0,
 "kbr": 1.0,
-"cap": 10000.0,
-"src": "pack config cataclysm.toml (hp x7, dmg x6, cap =10000); entity attribute builder (Scylla_Entity)",
+"src": "pack config cataclysm.toml (hp x7, dmg x6, cap off); entity attribute builder (Scylla_Entity)",
 "monster": true
 }
 ],
@@ -772,8 +761,7 @@
 "hp": 320.0,
 "armor": 10.0,
 "kbr": 1.0,
-"cap": 20.0,
-"src": "pack config goety/goety-attributes.toml (hp =320, dmg =14, armor =10, cap =20); entity attribute builder (EnderKeeper) + mod config defaults",
+"src": "pack config goety/goety-attributes.toml (hp =320, dmg =14, armor =10, cap off); entity attribute builder (EnderKeeper) + mod config defaults",
 "monster": false
 }
 ],
@@ -785,7 +773,8 @@
 "armor": 4.0,
 "tough": 3.0,
 "kbr": 0.8,
-"src": "entity attribute builder (IceHermitEntity)",
+"cap": 50.0,
+"src": "pack config revelationfix/revelationfix-entity.toml (cap =50); entity attribute builder (IceHermitEntity)",
 "monster": true
 }
 ],
@@ -870,7 +859,8 @@
 {
 "entity": "goety_revelation:apollyon",
 "hp": 666.0,
-"src": "pack config goety_revelation.toml (hp =666); mod config default (Goety Revelation)",
+"cap": 35.0,
+"src": "pack config goety_revelation.toml (hp =666, cap =35); mod config default (Goety Revelation)",
 "monster": true
 }
 ],

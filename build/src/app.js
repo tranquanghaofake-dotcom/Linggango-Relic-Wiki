@@ -397,7 +397,7 @@ const EBLOCK=/\bimmun(?:e|ity) (?:to|against)\b|\bprevents?\b|\bnegates?\b|\bcur
 // effect names in an item's text link to the Effects list
 function effHint(h){for(const e of EFFECTS){if(/Luck$/.test(e.n))continue;/* "Luck" in an item's text is mostly the attribute */const m=h.match(e.re);if(!m)continue;const pre=h.slice(0,m.index);if(/<[^>]*$/.test(pre)||pre.lastIndexOf('<a class="sth"')>pre.lastIndexOf("</a>"))continue;h=pre+`<a class="sth" href="#mechanics/effects/${enc(e.n)}" title="${esc(TD(e.n))}">${m[0]}</a>`+h.slice(m.index+m[0].length)}return h}
 /* ---------- Spells: every spell the jars register (pack_audit/spells.py); the rows and icons come with wiki_pics.js (SPL, SPLI) ---------- */
-const SCOL={annihilation:"#c2185b",fire:"#e8602c",ice:"#7fd0ff",lightning:"#ffe14a",holy:"#fff3b0",ender:"#b36bff",blood:"#c0262d",evocation:"#79c84a",nature:"#5fbf4a",eldritch:"#5aa5a0",geo:"#b08a5a",aqua:"#3f8fe0"};
+const SCOL={annihilation:"#c2185b",fire:"#e8602c",ice:"#7fd0ff",lightning:"#ffe14a",holy:"#fff3b0",ender:"#b36bff",blood:"#c0262d",evocation:"#79c84a",nature:"#5fbf4a",eldritch:"#5aa5a0",geo:"#b08a5a",aqua:"#3f8fe0",ritual:"#d4a017",exo:"#4fd1c5"};
 // Spells is one library for the four spell systems (2026-11-17, docs/plans/2026-11-17-spell-library.md): one search, the system chips, filters with live
 // counts on the left, a compact list in the middle, the chosen spell on the right (on a phone it opens over the list). Iron's Spells (window.SPL),
 // Goety (GSPL), Ars Nouveau (ASPL) and Brutality (BSPL) come in their own shapes from wiki_pics.js; spellRows() turns them into one, and the page reads

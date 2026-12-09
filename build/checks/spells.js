@@ -27,9 +27,9 @@
       if (off !== offData) bad.push(`spells: ${off} turned off on the page, ${offData} in the game`);
       for (const s of X) { const g = PW[s.i]; if (!g) { bad.push('spells: ' + s.i + ' is not in spell_power.json'); continue; }
         if (s.s !== g.school.split(':')[1] || s.L !== g.lv[1] || !!s.x !== (g.enabled === false)) bad.push(`spells: ${s.i} reads ${s.s}/${s.L}/${s.x ? 'off' : 'on'}, the game ${g.school}/${g.lv[1]}/${g.enabled ? 'on' : 'off'}`); }
-      // what spell power changes: every spell has its rows; Fireball's damage and radius grow with Fire Spell Power and with the level (in game: 10 and 3 at level 1, 30 and 7 at 5)
+      // what spell power changes: every spell has its rows; Fireball's damage and radius grow with Fire Spell Power and with the level (in game, pack 6.6.9: 13.14 and 3 at level 1, 45.75 and 10 at 5; 6.6.6 read 10, 3, 30 and 7)
       const fb = PW['irons_spellbooks:fireball'], r = t => (fb.rows || []).find(x => x.t === t);
-      if (!fb || fb.attr !== 'Fire Spell Power' || !r('Damage') || !r('Damage').p || !r('Damage').l || r('Damage').a !== '10' || r('Damage').b !== '30' || !r('Block Radius') || !r('Block Radius').p)
+      if (!fb || fb.attr !== 'Fire Spell Power' || !r('Damage') || !r('Damage').p || !r('Damage').l || r('Damage').a !== '13.14' || r('Damage').b !== '45.75' || !r('Block Radius') || !r('Block Radius').p)
         bad.push('spells: Fireball\'s spell power rows read ' + JSON.stringify(fb && fb.rows));
       if (!(window.SPPOW && SPPOW.s && Object.keys(SPPOW.s).length === X.length)) bad.push('spells: window.SPPOW does not cover every Iron\'s spell'); }
     // every clip belongs to a spell of some tab: checked below with the other systems (Goety, Ars, Brutality clips are not Iron's spells)

@@ -11,6 +11,8 @@
     'ars_nouveau:spell_bow': 'its geo draws only the gold trim (weapon_icons/README.md)',
     'goetyawaken:potato_staff': 'model drawn in Java code, not read yet',
     'netherexp:pump_charge_shotgun': "jar not in the pack's download",
-    'netherexp:shotgun_fist': "jar not in the pack's download"};
+    'netherexp:shotgun_fist': "jar not in the pack's download",
+    'traveloptics:lament_of_the_moon_level_one': 'GeckoLib item (6.6.9): geo model with an elemental texture and no flat item texture; its icon was not drawn yet',
+    'traveloptics:reckoning_of_the_eternal_hunger_level_one': 'GeckoLib item (6.6.9): geo model with an elemental texture and no flat item texture; its icon was not drawn yet'};
   for (const g of GE) if (!IC[g.id] && !NOICON[g.id]) bad.push('gear without an icon ' + g.id);
   for (const id in NOICON) if (IC[id]) bad.push(id + ' has an icon now: take it out of NOICON in checks/icons.js'); }

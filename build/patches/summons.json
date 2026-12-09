@@ -1046,12 +1046,22 @@
     ]
    },
    {
-    "type": "bloodmagic:altar",
-    "label": "Blood Magic Blood Altar",
+    "type": "bloodmagic:alchemytable",
+    "label": "Blood Magic Alchemy Table",
     "ings": [
      {
       "id": "armageddon_mod:ancient_blueprint",
       "n": "Ancient Blueprint",
+      "c": 1
+     },
+     {
+      "id": "armageddon_mod:khyros_tear",
+      "n": "Khyros's Goldened Tear",
+      "c": 4
+     },
+     {
+      "id": "armageddon_mod:gilded_plate",
+      "n": "Gilded Plate",
       "c": 1
      }
     ]
@@ -1078,9 +1088,14 @@
     ]
    },
    {
-    "type": "mekanism:injecting",
-    "label": "Mekanism Chemical Injection Chamber",
+    "type": "mekanism:combining",
+    "label": "Mekanism Combiner",
     "ings": [
+     {
+      "id": "armageddon_mod:khyros_tear",
+      "n": "Khyros's Goldened Tear",
+      "c": 1
+     },
      {
       "id": "armageddon_mod:ancient_blueprint",
       "n": "Ancient Blueprint",

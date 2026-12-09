@@ -650,6 +650,7 @@
 "m0bn6d2x9v": {"en": "It takes", "t": "Принимает", "s": "llm"},
 "gglojs9j3c": {"en": "Items, 1 type", "t": "Предметы, 1 тип", "s": "llm"},
 "8ycexjepdp": {"en": "Items, 63 types", "t": "Предметы, 63 типа", "s": "llm"},
+"10wotaz9rz3": {"en": "Its Lethality and Armor Penetration are counted against {n} armor, the next Keeper's; the test target had none.", "t": "Его Lethality и Armor Penetration считаются против {n} брони следующего Keeper; у цели в тесте брони не было.", "s": "llm"},
 "6i8z66ufo3": {"en": "Its bonuses raise {roles} output; every set is also in each other playstyle's list, scored on its defense and whatever bonus it has for that playstyle.", "t": "Его бонусы повышают эффективность: {roles}; каждый набор также есть в списках остальных стилей игры, с оценкой по защите и по бонусу, который у него есть для этого стиля.", "s": "llm"},
 "7pc7f0rz5h": {"en": "Its effect counts how many copies you wear.", "t": "Его эффект считает, сколько копий вы носите.", "s": "llm"},
 "1gyhi7k179a": {"en": "Its effect only checks whether one is worn.", "t": "Его эффект лишь проверяет, надета ли хотя бы одна копия.", "s": "llm"},
@@ -1528,6 +1529,5 @@
 "2cz15aip7c9": {"en": "↑ Back to top", "t": "↑ Наверх", "s": "llm"},
 "pvvvd00ew0": {"en": "≈ Faded picks are estimates: the wiki could not read their damage or armor, so they are ranked by when you get them.", "t": "≈ Блёклые варианты — оценка: вики не смогла прочитать их урон или броню, поэтому они ранжируются по времени получения.", "s": "llm"},
 "efubuwk8a2": {"en": "⟲ Evolves from {name}", "t": "⟲ Эволюционирует из: {name}", "s": "llm"},
-"11esgkl1zi2": {"en": "⟳ Evolves into {name}", "t": "⟳ Эволюционирует в: {name}", "s": "llm"},
-"10wotaz9rz3": {"en": "Its Lethality and Armor Penetration are counted against {n} armor, the next Keeper's; the test target had none.", "t": "Его Lethality и Armor Penetration считаются против {n} брони следующего Keeper; у цели в тесте брони не было.", "s": "llm"}
+"11esgkl1zi2": {"en": "⟳ Evolves into {name}", "t": "⟳ Эволюционирует в: {name}", "s": "llm"}
 }

@@ -51,7 +51,7 @@
      {
         "attribute": "minecraft:generic.movement_speed",
         "uuid": "2606c968-cf26-4ab1-85ad-d13e938b36fa",
-        "value": 0.2,
+        "value": 0.18,
       "operation": "BASE"
     }
   ],
@@ -102,7 +102,7 @@
     {
       "attribute": "minecraft:generic.movement_speed",
       "uuid": "86305b62-f8b1-408c-963e-1771e32fb317",
-      "value": 0.28,
+      "value": 0.21,
       "operation": "BASE"
     },
      {
@@ -165,7 +165,7 @@
     },
     {
       "attribute": "minecraft:generic.movement_speed",
-      "value": 0.24,
+      "value": 0.21,
       "operation": "BASE"
     },
     {
@@ -193,7 +193,7 @@
     },
     {
       "attribute": "minecraft:generic.movement_speed",
-      "value": 0.25,
+      "value": 0.21,
       "operation": "BASE"
     },
     {
@@ -216,7 +216,7 @@
     },
     {
       "attribute": "minecraft:generic.movement_speed",
-      "value": 0.4,
+      "value": 0.22,
       "operation": "BASE"
     },
     {
@@ -244,7 +244,7 @@
     },
     {
       "attribute": "minecraft:generic.movement_speed",
-      "value": 0.3,
+      "value": 0.24,
       "operation": "BASE"
     },
     {
@@ -267,7 +267,7 @@
     },
     {
       "attribute": "minecraft:generic.movement_speed",
-      "value": 0.3,
+      "value": 0.05,
       "operation": "BASE"
     },
     {
@@ -290,7 +290,7 @@
     },
     {
       "attribute": "minecraft:generic.movement_speed",
-      "value": 0.3,
+      "value": 0.21,
       "operation": "BASE"
     },
     {
@@ -313,7 +313,7 @@
     },
     {
       "attribute": "minecraft:generic.movement_speed",
-      "value": 0.5,
+      "value": 0.32,
       "operation": "BASE"
     },
     {
@@ -358,7 +358,7 @@
     },
     {
       "attribute": "minecraft:generic.movement_speed",
-      "value": 0.4,
+      "value": 0.26,
       "operation": "BASE"
     },
     {
@@ -386,7 +386,7 @@
     },
     {
       "attribute": "minecraft:generic.movement_speed",
-      "value": 0.45,
+      "value": 0.22,
       "operation": "BASE"
     },
     {
@@ -805,7 +805,7 @@
     },
     {
       "attribute": "minecraft:generic.movement_speed",
-      "value": 0.35,
+      "value": 0.18,
       "operation": "BASE"
     }
   ],
@@ -853,7 +853,7 @@
     {
       "attribute": "minecraft:generic.movement_speed",
         "uuid": "120428aa-9094-4911-baf7-24b0201510b1",
-      "value": 0.22,
+      "value": 0.21,
       "operation": "BASE"
     }
   ],
@@ -867,7 +867,7 @@
     },
     {
       "attribute": "minecraft:generic.movement_speed",
-      "value": 0.4,
+      "value": 0.22,
       "operation": "BASE"
     },
     {

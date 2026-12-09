@@ -634,6 +634,7 @@
 "m0bn6d2x9v": {"en": "It takes", "t": "Nhận được", "s": "llm"},
 "gglojs9j3c": {"en": "Items, 1 type", "t": "Vật phẩm, 1 loại", "s": "llm"},
 "8ycexjepdp": {"en": "Items, 63 types", "t": "Vật phẩm, 63 loại", "s": "llm"},
+"10wotaz9rz3": {"en": "Its Lethality and Armor Penetration are counted against {n} armor, the next Keeper's; the test target had none.", "t": "Lethality và Armor Penetration của nó được tính với {n} giáp của Keeper kế tiếp; mục tiêu trong bài đo không có giáp.", "s": "llm"},
 "6i8z66ufo3": {"en": "Its bonuses raise {roles} output; every set is also in each other playstyle's list, scored on its defense and whatever bonus it has for that playstyle.", "t": "Bonus của nó tăng hiệu suất {roles}; mọi bộ giáp cũng nằm trong danh sách của các lối chơi khác, tính điểm theo phòng thủ và bonus (nếu có) cho lối chơi đó.", "s": "llm"},
 "7pc7f0rz5h": {"en": "Its effect counts how many copies you wear.", "t": "Hiệu ứng của nó đếm xem bạn đeo bao nhiêu bản.", "s": "llm"},
 "1gyhi7k179a": {"en": "Its effect only checks whether one is worn.", "t": "Hiệu ứng của nó chỉ kiểm tra xem có đang đeo một bản hay không.", "s": "llm"},
@@ -1508,6 +1509,5 @@
 "2cz15aip7c9": {"en": "↑ Back to top", "t": "↑ Lên đầu trang", "s": "llm"},
 "pvvvd00ew0": {"en": "≈ Faded picks are estimates: the wiki could not read their damage or armor, so they are ranked by when you get them.", "t": "≈ Các lựa chọn mờ là ước lượng: wiki không đọc được sát thương hoặc giáp của chúng, nên chúng được xếp hạng theo lúc bạn có được.", "s": "llm"},
 "efubuwk8a2": {"en": "⟲ Evolves from {name}", "t": "⟲ Tiến hóa từ {name}", "s": "llm"},
-"11esgkl1zi2": {"en": "⟳ Evolves into {name}", "t": "⟳ Tiến hóa thành {name}", "s": "llm"},
-"10wotaz9rz3": {"en": "Its Lethality and Armor Penetration are counted against {n} armor, the next Keeper's; the test target had none.", "t": "Lethality và Armor Penetration của nó được tính với {n} giáp của Keeper kế tiếp; mục tiêu trong bài đo không có giáp.", "s": "llm"}
+"11esgkl1zi2": {"en": "⟳ Evolves into {name}", "t": "⟳ Tiến hóa thành {name}", "s": "llm"}
 }

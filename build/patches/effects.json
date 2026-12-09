@@ -2,12 +2,9 @@
 "attrs":{
 "attributeslib:arrow_damage":"Arrow Damage",
 "attributeslib:arrow_velocity":"Arrow Velocity",
-"attributeslib:cold_damage":"Cold Damage",
 "attributeslib:creative_flight":"Creative Flight",
 "attributeslib:crit_chance":"Crit Chance",
-"attributeslib:crit_damage":"Crit Damage",
 "attributeslib:experience_gained":"Experience Gained",
-"attributeslib:fire_damage":"Fire Damage",
 "attributeslib:healing_received":"Healing Received",
 "attributeslib:life_steal":"Life Steal",
 "attributeslib:mining_speed":"Mining Speed",
@@ -20,31 +17,37 @@
 "confluence:crit_chance":null,
 "eeeabsmobs:crit_chance":"Crit Rate",
 "enigmaticdice:size_scale":"Size Scale",
-"forge:entity_gravity":"Gravity",
+"forge:entity_gravity":null,
 "forge:step_height_addition":null,
-"forge:swim_speed":"Swim Speed",
+"forge:swim_speed":null,
 "goety_revelation:cast_duration":"Casting Duration Reduce",
 "goety_revelation:spell_cooldown":"Spell Cooldown Reduce",
 "goety_revelation:spell_duration":"Spell Duration",
 "goety_revelation:spell_power":"Spell Power",
 "gtbcs_geomancy_plus:geo_spell_power":"Geo Spell Power",
-"irons_spellbooks:blood_spell_power":"Blood Spell Power",
-"irons_spellbooks:cast_time_reduction":"Cast Time Reduction",
-"irons_spellbooks:eldritch_spell_power":"Eldritch Spell Power",
-"irons_spellbooks:ender_spell_power":"Ender Spell Power",
-"irons_spellbooks:evocation_spell_power":"Evocation Spell Power",
-"irons_spellbooks:fire_magic_resist":"Fire Magic Resistance",
-"irons_spellbooks:fire_spell_power":"Fire Spell Power",
-"irons_spellbooks:holy_spell_power":"Holy Spell Power",
-"irons_spellbooks:ice_magic_resist":"Ice Magic Resistance",
-"irons_spellbooks:ice_spell_power":"Ice Spell Power",
-"irons_spellbooks:lightning_magic_resist":"Lightning Magic Resistance",
-"irons_spellbooks:mana_regen":"Mana Regeneration",
-"irons_spellbooks:max_mana":"Max Mana",
-"irons_spellbooks:nature_spell_power":"Nature Spell Power",
-"irons_spellbooks:spell_power":"Spell Power",
-"irons_spellbooks:spell_resist":"Spell Resistance",
-"irons_spellbooks:summon_damage":"Summon Damage",
+"gtbcs_spell_lib:healing_received":"Healing Received",
+"gtbcs_spell_lib:magic_projectile_damage":"Magic Projectile Damage",
+"gtbcs_spell_lib:spell_crit_chance":"Spell Critical Chance",
+"gtbcs_spell_lib:spell_crit_damage":"Spell Critical Damage",
+"irons_lib:mining_speed":"Mining Speed",
+"irons_spellbooks:blood_spell_power":null,
+"irons_spellbooks:cast_time_reduction":null,
+"irons_spellbooks:eldritch_spell_power":null,
+"irons_spellbooks:ender_spell_power":null,
+"irons_spellbooks:evocation_spell_power":null,
+"irons_spellbooks:fire_magic_resist":null,
+"irons_spellbooks:fire_spell_power":null,
+"irons_spellbooks:holy_spell_power":null,
+"irons_spellbooks:ice_magic_resist":null,
+"irons_spellbooks:ice_spell_power":null,
+"irons_spellbooks:lightning_magic_resist":null,
+"irons_spellbooks:lightning_spell_power":null,
+"irons_spellbooks:mana_regen":null,
+"irons_spellbooks:max_mana":null,
+"irons_spellbooks:nature_spell_power":null,
+"irons_spellbooks:spell_power":null,
+"irons_spellbooks:spell_resist":null,
+"irons_spellbooks:summon_damage":null,
 "l2damagetracker:bow_strength":"Projectile Strength",
 "l2damagetracker:crit_damage":"Weapon Crit Damage",
 "l2damagetracker:crit_rate":"Weapon Crit Rate",
@@ -63,6 +66,8 @@
 "projectile_damage:generic":"Projectile Damage",
 "ranged_weapon:damage":null,
 "ranged_weapon:haste":null,
+"somakespells:fire_damage":"Fire Damage",
+"somakespells:ice_damage":"Ice Damage",
 "somakespells:infernal_fire_spell_power":"Infernal Fire Spell Power",
 "somakespells:soul_fire_spell_power":"Soul Fire Spell Power",
 "traveloptics:aqua_magic_resist":"Aqua Magic Resistance",
@@ -828,12 +833,17 @@
 {
 "cat":"harmful",
 "color":-5076493,
-"desc":null,
+"desc":"§9Cosmic Sickness §8is an effect inflicted by the Cosmic Weapons, when it reaches 10 levels, the target will take  §9base damage of your held weapon §7+ §950 flat damage §8. Can be paired with some Accessories. §9Cosmic Sickness §8reduces by §91% §8speed, armor, damage. Cannot be applied with §9Resilient §8on. §9Bosses §7take less damage from §9Cosmic Sickness.",
 "icon":false,
 "id":"armageddon_mod:cosmic_sickness",
 "lic":"Academic Free License v3.0",
 "mod":"Armageddon",
 "mods":[
+{
+"amount":-0.01,
+"attr":"minecraft:generic.attack_damage",
+"op":"MULTIPLY_TOTAL"
+},
 {
 "amount":-0.01,
 "attr":"minecraft:generic.armor_toughness",
@@ -847,11 +857,6 @@
 {
 "amount":-0.01,
 "attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_TOTAL"
-},
-{
-"amount":-0.01,
-"attr":"minecraft:generic.attack_damage",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -919,7 +924,7 @@
 {
 "cat":"harmful",
 "color":-3567843,
-"desc":null,
+"desc":"§9Solar Sear §8is an effect inflicted by the Solar Weapons, when it reaches 10 levels, the target will take  §9base damage of your held weapon §7+ §940 flat damage, will be briefly stunned and set on fire §8. Can be paired with some Accessories. Cannot be applied with §9Resilient §8on. §9Bosses §7take less damage from §9Solar Sear.",
 "icon":false,
 "id":"armageddon_mod:solar_sear",
 "lic":"Academic Free License v3.0",
@@ -1842,8 +1847,8 @@
 "mod":"Born in Chaos ",
 "mods":[
 {
-"amount":-0.15,
-"attr":"minecraft:horse.jump_strength",
+"amount":-0.45,
+"attr":"minecraft:generic.attack_knockback",
 "op":"MULTIPLY_BASE"
 },
 {
@@ -1852,8 +1857,8 @@
 "op":"MULTIPLY_BASE"
 },
 {
-"amount":-0.45,
-"attr":"minecraft:generic.attack_knockback",
+"amount":-0.15,
+"attr":"minecraft:horse.jump_strength",
 "op":"MULTIPLY_BASE"
 },
 {
@@ -1891,14 +1896,14 @@
 "mod":"Born in Chaos ",
 "mods":[
 {
-"amount":-1,
-"attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_TOTAL"
-},
-{
 "amount":-10,
 "attr":"minecraft:generic.attack_damage",
 "op":"ADDITION"
+},
+{
+"amount":-1,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_TOTAL"
 }
 ],
 "name":"Curse of the Boat",
@@ -2005,14 +2010,14 @@
 "op":"MULTIPLY_BASE"
 },
 {
-"amount":0.75,
-"attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_BASE"
-},
-{
 "amount":10,
 "attr":"minecraft:generic.attack_damage",
 "op":"ADDITION"
+},
+{
+"amount":0.75,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_BASE"
 }
 ],
 "name":"Rampage",
@@ -2164,14 +2169,14 @@
 "mod":"Born in Chaos ",
 "mods":[
 {
-"amount":0.15,
-"attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_BASE"
-},
-{
 "amount":3,
 "attr":"minecraft:generic.attack_damage",
 "op":"ADDITION"
+},
+{
+"amount":0.15,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_BASE"
 }
 ],
 "name":"Rampage",
@@ -2277,14 +2282,14 @@
 "mod":"Born in Chaos ",
 "mods":[
 {
-"amount":0.3,
-"attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_BASE"
-},
-{
 "amount":5,
 "attr":"minecraft:generic.attack_damage",
 "op":"ADDITION"
+},
+{
+"amount":0.3,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_BASE"
 }
 ],
 "name":"Rampage",
@@ -2336,14 +2341,24 @@
 "mod":"Born in Chaos ",
 "mods":[
 {
-"amount":5,
-"attr":"minecraft:generic.armor_toughness",
-"op":"ADDITION"
-},
-{
 "amount":0.35,
 "attr":"minecraft:generic.attack_speed",
 "op":"MULTIPLY_BASE"
+},
+{
+"amount":0.5,
+"attr":"minecraft:generic.max_health",
+"op":"MULTIPLY_BASE"
+},
+{
+"amount":5,
+"attr":"minecraft:generic.attack_damage",
+"op":"ADDITION"
+},
+{
+"amount":5,
+"attr":"minecraft:generic.armor_toughness",
+"op":"ADDITION"
 },
 {
 "amount":15,
@@ -2354,16 +2369,6 @@
 "amount":0.35,
 "attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
-},
-{
-"amount":5,
-"attr":"minecraft:generic.attack_damage",
-"op":"ADDITION"
-},
-{
-"amount":0.5,
-"attr":"minecraft:generic.max_health",
-"op":"MULTIPLY_BASE"
 }
 ],
 "name":"Obsession",
@@ -2386,14 +2391,14 @@
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":-0.5,
-"attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_TOTAL"
-},
-{
 "amount":-0.1,
 "attr":"minecraft:generic.attack_damage",
 "op":"MULTIPLY_BASE"
+},
+{
+"amount":-0.5,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_TOTAL"
 }
 ],
 "name":"Overly Heavy Weapon",
@@ -2411,14 +2416,14 @@
 "mod":"Born in Chaos ",
 "mods":[
 {
-"amount":0.2,
-"attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_BASE"
-},
-{
 "amount":10,
 "attr":"minecraft:generic.attack_damage",
 "op":"ADDITION"
+},
+{
+"amount":0.2,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_BASE"
 }
 ],
 "name":"Predator's Desire",
@@ -2436,14 +2441,14 @@
 "mod":"Born in Chaos ",
 "mods":[
 {
-"amount":0.7,
-"attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_BASE"
-},
-{
 "amount":-0.1,
 "attr":"minecraft:generic.attack_damage",
 "op":"MULTIPLY_TOTAL"
+},
+{
+"amount":0.7,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_BASE"
 }
 ],
 "name":"Rabbit Agility",
@@ -2466,14 +2471,14 @@
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":1,
-"attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_BASE"
-},
-{
 "amount":15,
 "attr":"minecraft:generic.attack_damage",
 "op":"ADDITION"
+},
+{
+"amount":1,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_BASE"
 }
 ],
 "name":"Rampage",
@@ -2592,13 +2597,13 @@
 "mod":"Born in Chaos ",
 "mods":[
 {
-"amount":0.45,
-"attr":"minecraft:generic.knockback_resistance",
+"amount":-0.4,
+"attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_BASE"
 },
 {
-"amount":-0.4,
-"attr":"minecraft:generic.movement_speed",
+"amount":0.45,
+"attr":"minecraft:generic.knockback_resistance",
 "op":"MULTIPLY_BASE"
 }
 ],
@@ -2631,14 +2636,14 @@
 "mod":"Born in Chaos ",
 "mods":[
 {
-"amount":0.5,
-"attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_BASE"
-},
-{
 "amount":8,
 "attr":"minecraft:generic.attack_damage",
 "op":"ADDITION"
+},
+{
+"amount":0.5,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_BASE"
 }
 ],
 "name":"Rampage",
@@ -2656,6 +2661,11 @@
 "mod":"Born in Chaos ",
 "mods":[
 {
+"amount":-0.9,
+"attr":"minecraft:generic.attack_damage",
+"op":"MULTIPLY_BASE"
+},
+{
 "amount":-0.65,
 "attr":"minecraft:horse.jump_strength",
 "op":"MULTIPLY_BASE"
@@ -2664,11 +2674,6 @@
 "amount":-0.99,
 "attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
-},
-{
-"amount":-0.9,
-"attr":"minecraft:generic.attack_damage",
-"op":"MULTIPLY_BASE"
 }
 ],
 "name":"Stun",
@@ -2796,13 +2801,13 @@
 "mod":"Brutality",
 "mods":[
 {
-"amount":-0.7,
-"attr":"minecraft:generic.armor",
+"amount":0.5,
+"attr":"minecraft:generic.attack_damage",
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":0.5,
-"attr":"minecraft:generic.attack_damage",
+"amount":-0.7,
+"attr":"minecraft:generic.armor",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -2900,7 +2905,7 @@
 },
 {
 "amount":0,
-"attr":"minecraft:generic.movement_speed",
+"attr":"minecraft:generic.attack_damage",
 "op":"MULTIPLY_TOTAL"
 },
 {
@@ -2910,7 +2915,7 @@
 },
 {
 "amount":0,
-"attr":"minecraft:generic.attack_damage",
+"attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -2993,13 +2998,13 @@
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":0.5,
-"attr":"minecraft:generic.movement_speed",
+"amount":-0.3,
+"attr":"minecraft:generic.attack_damage",
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":-0.3,
-"attr":"minecraft:generic.attack_damage",
+"amount":0.5,
+"attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -3033,13 +3038,13 @@
 "mods":[
 {
 "amount":0,
-"attr":"forge:entity_gravity",
-"op":"MULTIPLY_BASE"
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_TOTAL"
 },
 {
 "amount":0,
-"attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_TOTAL"
+"attr":"forge:entity_gravity",
+"op":"MULTIPLY_BASE"
 }
 ],
 "name":null,
@@ -3283,13 +3288,13 @@
 "mod":"Brutality",
 "mods":[
 {
-"amount":-0.35,
-"attr":"minecraft:generic.movement_speed",
+"amount":0.35,
+"attr":"minecraft:generic.armor",
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":0.35,
-"attr":"minecraft:generic.armor",
+"amount":-0.35,
+"attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -3398,14 +3403,14 @@
 "mod":"Brutality",
 "mods":[
 {
-"amount":10,
-"attr":"minecraft:generic.armor_toughness",
-"op":"MULTIPLY_TOTAL"
-},
-{
 "amount":-0.5,
 "attr":"brutality:damage_taken",
 "op":"MULTIPLY_BASE"
+},
+{
+"amount":10,
+"attr":"minecraft:generic.armor_toughness",
+"op":"MULTIPLY_TOTAL"
 },
 {
 "amount":-10,
@@ -3675,13 +3680,13 @@
 "op":"ADDITION"
 },
 {
-"amount":0.5,
-"attr":"minecraft:generic.knockback_resistance",
+"amount":3,
+"attr":"minecraft:generic.armor",
 "op":"ADDITION"
 },
 {
-"amount":3,
-"attr":"minecraft:generic.armor",
+"amount":0.5,
+"attr":"minecraft:generic.knockback_resistance",
 "op":"ADDITION"
 }
 ],
@@ -3854,14 +3859,14 @@
 "mod":"Celestial Core",
 "mods":[
 {
-"amount":0.25,
-"attr":"l2damagetracker:crit_rate",
-"op":"ADDITION"
-},
-{
 "amount":0.1,
 "attr":"minecraft:generic.attack_damage",
 "op":"MULTIPLY_BASE"
+},
+{
+"amount":0.25,
+"attr":"l2damagetracker:crit_rate",
+"op":"ADDITION"
 }
 ],
 "name":"Reinforced Blade",
@@ -3908,12 +3913,12 @@
 "mods":[
 {
 "amount":-0.1,
-"attr":"minecraft:generic.movement_speed",
+"attr":"minecraft:generic.max_health",
 "op":"MULTIPLY_TOTAL"
 },
 {
 "amount":-0.1,
-"attr":"minecraft:generic.max_health",
+"attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -4448,12 +4453,12 @@
 "mods":[
 {
 "amount":0.04,
-"attr":"attributeslib:crit_chance",
+"attr":"confluence:crit_chance",
 "op":"ADDITION"
 },
 {
 "amount":0.04,
-"attr":"confluence:crit_chance",
+"attr":"attributeslib:crit_chance",
 "op":"ADDITION"
 }
 ],
@@ -4848,6 +4853,11 @@
 "mod":"EEEAB's Mobs",
 "mods":[
 {
+"amount":1,
+"attr":"minecraft:generic.attack_damage",
+"op":"ADDITION"
+},
+{
 "amount":0.1,
 "attr":"forge:swim_speed",
 "op":"MULTIPLY_TOTAL"
@@ -4861,11 +4871,6 @@
 "amount":0.1,
 "attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
-},
-{
-"amount":1,
-"attr":"minecraft:generic.attack_damage",
-"op":"ADDITION"
 }
 ],
 "name":"Frenzy",
@@ -4943,12 +4948,12 @@
 },
 {
 "amount":-0.19999949634075165,
-"attr":"minecraft:generic.knockback_resistance",
+"attr":"minecraft:generic.armor",
 "op":"MULTIPLY_TOTAL"
 },
 {
 "amount":-0.19999949634075165,
-"attr":"minecraft:generic.armor",
+"attr":"minecraft:generic.knockback_resistance",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -5316,12 +5321,17 @@
 "mods":[
 {
 "amount":-1,
-"attr":"minecraft:generic.armor_toughness",
+"attr":"minecraft:generic.max_health",
 "op":"MULTIPLY_TOTAL"
 },
 {
 "amount":-1,
 "attr":"minecraft:generic.attack_speed",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":-1,
+"attr":"minecraft:generic.armor_toughness",
 "op":"MULTIPLY_TOTAL"
 },
 {
@@ -5332,11 +5342,6 @@
 {
 "amount":-1,
 "attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_TOTAL"
-},
-{
-"amount":-1,
-"attr":"minecraft:generic.max_health",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -5788,13 +5793,13 @@
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":-0.75,
-"attr":"minecraft:generic.movement_speed",
+"amount":-0.5,
+"attr":"minecraft:generic.attack_damage",
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":-0.5,
-"attr":"minecraft:generic.attack_damage",
+"amount":-0.75,
+"attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -5855,6 +5860,31 @@
 "mod":"Goety",
 "mods":[],
 "name":"Electrified",
+"ns":"goety",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"beneficial",
+"color":0,
+"desc":"Increases attack damage, movement and attack speed.",
+"icon":false,
+"id":"goety:enchanted",
+"lic":"MIT License",
+"mod":"Goety",
+"mods":[
+{
+"amount":1,
+"attr":"minecraft:generic.attack_speed",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":0.25,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_TOTAL"
+}
+],
+"name":"Enchanted",
 "ns":"goety",
 "reg":true,
 "src":"game+lang+tex"
@@ -6085,13 +6115,13 @@
 "mod":"Goety",
 "mods":[
 {
-"amount":0.25,
-"attr":"minecraft:generic.movement_speed",
+"amount":0.75,
+"attr":"minecraft:generic.attack_damage",
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":0.75,
-"attr":"minecraft:generic.attack_damage",
+"amount":0.25,
+"attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -6500,6 +6530,20 @@
 "src":"game+lang+tex"
 },
 {
+"cat":"harmful",
+"color":0,
+"desc":"Inflicts fire damage and drains soul energy over time",
+"icon":false,
+"id":"goety:soul_burn",
+"lic":"MIT License",
+"mod":"Goety",
+"mods":[],
+"name":"Soul Burn",
+"ns":"goety",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
 "cat":"neutral",
 "color":5064781,
 "desc":"Weakens movement, mining and attack speed and melee damage.",
@@ -6514,14 +6558,14 @@
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":-0.05000000074505806,
-"attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_TOTAL"
-},
-{
 "amount":-4,
 "attr":"minecraft:generic.attack_damage",
 "op":"ADDITION"
+},
+{
+"amount":-0.05000000074505806,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_TOTAL"
 }
 ],
 "name":"Soul Hunger",
@@ -6735,14 +6779,14 @@
 "mod":"Goety",
 "mods":[
 {
-"amount":-0.15,
-"attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_TOTAL"
-},
-{
 "amount":-4,
 "attr":"minecraft:generic.attack_damage",
 "op":"ADDITION"
+},
+{
+"amount":-0.15,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_TOTAL"
 }
 ],
 "name":"Wane",
@@ -7095,10 +7139,10 @@
 "lic":"Code:LGPL-2.1-only,Assets:All Rights Reserved",
 "mod":"Goety Delight",
 "mods":[],
-"name":null,
+"name":"Inferno",
 "ns":"goetydelight",
 "reg":true,
-"src":"game+tex"
+"src":"game+lang+tex"
 },
 {
 "cat":"beneficial",
@@ -7613,17 +7657,17 @@
 "mods":[
 {
 "amount":0.05000000074505806,
-"attr":"irons_spellbooks:spell_power",
+"attr":"irons_spellbooks:lightning_spell_power",
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":0.20000000298023224,
-"attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_TOTAL"
-},
-{
-"amount":0.10000000149011612,
+"amount":0.05000000074505806,
 "attr":"minecraft:generic.attack_damage",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":0.05000000074505806,
+"attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -7655,7 +7699,7 @@
 {
 "cat":"beneficial",
 "color":10423267,
-"desc":"While under the effects of the spell, non-magical attack will leave an echo of ender energy behind, shortly thereafter exploding with an echo of the attack's damage.",
+"desc":"Non-magical attacks will create an echo, producing a spectral sword to slam down in an area, or a piercing magical arrow to shoot the same target. Echoes do a percent of the original attack's damage.",
 "icon":false,
 "id":"irons_spellbooks:echoing_strikes",
 "lic":"All Rights Reserved",
@@ -7753,29 +7797,29 @@
 {
 "cat":"beneficial",
 "color":14270531,
-"desc":"Increases movement speed, attack speed, mining speed, mana regeneration, and cast time reduction",
+"desc":"Increases movement speed, attack speed, mining speed, and cast time reduction",
 "icon":false,
 "id":"irons_spellbooks:hastened",
 "lic":"All Rights Reserved",
 "mod":"Iron's Spells 'n Spellbooks",
 "mods":[
 {
-"amount":0.1,
-"attr":"irons_spellbooks:mana_regen",
-"op":"MULTIPLY_TOTAL"
-},
-{
-"amount":0.1,
+"amount":0.02500000037252903,
 "attr":"minecraft:generic.attack_speed",
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":0.1,
+"amount":0.02500000037252903,
 "attr":"irons_spellbooks:cast_time_reduction",
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":0.1,
+"amount":0.05000000074505806,
+"attr":"irons_lib:mining_speed",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":0.02500000037252903,
 "attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
 }
@@ -7835,7 +7879,13 @@
 "id":"irons_spellbooks:oakskin",
 "lic":"All Rights Reserved",
 "mod":"Iron's Spells 'n Spellbooks",
-"mods":[],
+"mods":[
+{
+"amount":0,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_TOTAL"
+}
+],
 "name":"Oakskin",
 "ns":"irons_spellbooks",
 "reg":true,
@@ -7876,36 +7926,64 @@
 "src":"game+lang+tex"
 },
 {
+"cat":"neutral",
+"color":9114936,
+"desc":null,
+"icon":false,
+"id":"irons_spellbooks:sacrificial_mark",
+"lic":"All Rights Reserved",
+"mod":"Iron's Spells 'n Spellbooks",
+"mods":[],
+"name":"Sacrificial Mark",
+"ns":"irons_spellbooks",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
 "cat":"harmful",
 "color":5926017,
-"desc":"Decreases movement speed, attack speed, mining speed, mana regeneration, and cast time reduction",
+"desc":"Decreases movement speed, attack speed, mining speed, and cast time reduction",
 "icon":false,
 "id":"irons_spellbooks:slowed",
 "lic":"All Rights Reserved",
 "mod":"Iron's Spells 'n Spellbooks",
 "mods":[
 {
-"amount":-0.1,
-"attr":"irons_spellbooks:mana_regen",
-"op":"MULTIPLY_TOTAL"
-},
-{
-"amount":-0.1,
+"amount":-0.02500000037252903,
 "attr":"minecraft:generic.attack_speed",
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":-0.1,
+"amount":-0.02500000037252903,
 "attr":"irons_spellbooks:cast_time_reduction",
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":-0.1,
+"amount":-0.05000000074505806,
+"attr":"irons_lib:mining_speed",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":-0.02500000037252903,
 "attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
 }
 ],
 "name":"Slowed",
+"ns":"irons_spellbooks",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"harmful",
+"color":6376119,
+"desc":"Decreases incoming healing by 5% per level",
+"icon":false,
+"id":"irons_spellbooks:soul_burn",
+"lic":"All Rights Reserved",
+"mod":"Iron's Spells 'n Spellbooks",
+"mods":[],
+"name":"Soul Burn",
 "ns":"irons_spellbooks",
 "reg":true,
 "src":"game+lang+tex"
@@ -7934,6 +8012,20 @@
 "mod":"Iron's Spells 'n Spellbooks",
 "mods":[],
 "name":"Thunderstorm",
+"ns":"irons_spellbooks",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"neutral",
+"color":1484454,
+"desc":"Transforms nearby trial spawners into ominous trial spawners",
+"icon":false,
+"id":"irons_spellbooks:trial_omen",
+"lic":"All Rights Reserved",
+"mod":"Iron's Spells 'n Spellbooks",
+"mods":[],
+"name":"Trial Omen",
 "ns":"irons_spellbooks",
 "reg":true,
 "src":"game+lang+tex"
@@ -8045,12 +8137,12 @@
 "mods":[
 {
 "amount":-0.10000000149011612,
-"attr":"minecraft:generic.movement_speed",
+"attr":"minecraft:generic.attack_damage",
 "op":"MULTIPLY_BASE"
 },
 {
 "amount":-0.10000000149011612,
-"attr":"minecraft:generic.attack_damage",
+"attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_BASE"
 }
 ],
@@ -8146,23 +8238,23 @@
 "mods":[
 {
 "amount":-1,
+"attr":"minecraft:generic.flying_speed",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":-1,
 "attr":"forge:swim_speed",
 "op":"MULTIPLY_TOTAL"
 },
 {
 "amount":-1,
-"attr":"minecraft:generic.flying_speed",
+"attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
 },
 {
 "amount":1,
 "attr":"minecraft:generic.knockback_resistance",
 "op":"ADDITION"
-},
-{
-"amount":-1,
-"attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_TOTAL"
 }
 ],
 "name":"Incarceration",
@@ -8403,13 +8495,13 @@
 "mod":"LegendaryMonsters",
 "mods":[
 {
-"amount":1,
-"attr":"minecraft:generic.armor_toughness",
+"amount":0.5,
+"attr":"minecraft:generic.attack_speed",
 "op":"ADDITION"
 },
 {
-"amount":0.5,
-"attr":"minecraft:generic.attack_speed",
+"amount":1,
+"attr":"minecraft:generic.armor_toughness",
 "op":"ADDITION"
 },
 {
@@ -8487,12 +8579,12 @@
 "mods":[
 {
 "amount":-0.25,
-"attr":"minecraft:generic.armor",
+"attr":"minecraft:generic.attack_damage",
 "op":"MULTIPLY_TOTAL"
 },
 {
 "amount":-0.25,
-"attr":"minecraft:generic.attack_damage",
+"attr":"minecraft:generic.armor",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -8511,8 +8603,8 @@
 "mod":"Legendary Spellbooks",
 "mods":[
 {
-"amount":1,
-"attr":"minecraft:generic.knockback_resistance",
+"amount":-1,
+"attr":"minecraft:generic.attack_damage",
 "op":"MULTIPLY_TOTAL"
 },
 {
@@ -8521,8 +8613,8 @@
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":-1,
-"attr":"minecraft:generic.attack_damage",
+"amount":1,
+"attr":"minecraft:generic.knockback_resistance",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -8555,14 +8647,14 @@
 "mod":"Legendary Spellbooks",
 "mods":[
 {
-"amount":0.25,
-"attr":"forge:step_height_addition",
-"op":"ADDITION"
-},
-{
 "amount":0.1,
 "attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
+},
+{
+"amount":0.25,
+"attr":"forge:step_height_addition",
+"op":"ADDITION"
 }
 ],
 "name":null,
@@ -8809,7 +8901,7 @@
 {
 "cat":"harmful",
 "color":11623656,
-"desc":"Your Chaos Surge is recharging. Until this ends, a killing blow kills you.",
+"desc":"Your Chaos Surge is recharging...",
 "icon":false,
 "id":"linggango_tweaks:chaos_spent",
 "lic":"All Rights Reserved (original content), bundles MIT, MPL-2.0, LGPL-3.0, CC BY-SA 4.0 and CC BY-NC-SA 4.0 third-party content - see LICENSE-CUSTOM",
@@ -8837,7 +8929,7 @@
 {
 "cat":"harmful",
 "color":15132914,
-"desc":"The End is rubbing you out. Each level takes 8% of your max health until you find cover.",
+"desc":"Each level takes 8% of your max health until you find cover.",
 "icon":false,
 "id":"linggango_tweaks:erosion",
 "lic":"All Rights Reserved (original content), bundles MIT, MPL-2.0, LGPL-3.0, CC BY-SA 4.0 and CC BY-NC-SA 4.0 third-party content - see LICENSE-CUSTOM",
@@ -8964,7 +9056,7 @@
 {
 "cat":"harmful",
 "color":14264575,
-"desc":"Damage your armour blocked, waiting to be unleashed by your next melee hit. When this runs out it bursts inside you for half.",
+"desc":"Stores the damage your armour blocked and releases it on your next melee hit.",
 "icon":false,
 "id":"linggango_tweaks:paradox_charge",
 "lic":"All Rights Reserved (original content), bundles MIT, MPL-2.0, LGPL-3.0, CC BY-SA 4.0 and CC BY-NC-SA 4.0 third-party content - see LICENSE-CUSTOM",
@@ -9150,7 +9242,7 @@
 {
 "cat":"harmful",
 "color":9074016,
-"desc":"You hit the ground hard. Give yourself a second to get back up.",
+"desc":"You hit the ground hard..",
 "icon":false,
 "id":"linggango_tweaks:winded",
 "lic":"All Rights Reserved (original content), bundles MIT, MPL-2.0, LGPL-3.0, CC BY-SA 4.0 and CC BY-NC-SA 4.0 third-party content - see LICENSE-CUSTOM",
@@ -10297,12 +10389,12 @@
 "mods":[
 {
 "amount":0.2,
-"attr":"minecraft:generic.movement_speed",
+"attr":"minecraft:generic.attack_damage",
 "op":"MULTIPLY_TOTAL"
 },
 {
 "amount":0.2,
-"attr":"minecraft:generic.attack_damage",
+"attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -10927,7 +11019,7 @@
 "mods":[
 {
 "amount":0.1,
-"attr":"minecraft:generic.armor_toughness",
+"attr":"minecraft:generic.max_health",
 "op":"MULTIPLY_TOTAL"
 },
 {
@@ -10937,17 +11029,17 @@
 },
 {
 "amount":0.1,
-"attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_TOTAL"
-},
-{
-"amount":0.1,
 "attr":"minecraft:generic.attack_damage",
 "op":"MULTIPLY_TOTAL"
 },
 {
 "amount":0.1,
-"attr":"minecraft:generic.max_health",
+"attr":"minecraft:generic.armor_toughness",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":0.1,
+"attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -10967,17 +11059,17 @@
 "mods":[
 {
 "amount":0.25,
+"attr":"minecraft:generic.max_health",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":0.25,
 "attr":"minecraft:generic.attack_speed",
 "op":"MULTIPLY_TOTAL"
 },
 {
 "amount":0.25,
 "attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_TOTAL"
-},
-{
-"amount":0.25,
-"attr":"minecraft:generic.max_health",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -11129,13 +11221,13 @@
 "mods":[
 {
 "amount":0,
-"attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_BASE"
+"attr":"minecraft:generic.attack_damage",
+"op":"ADDITION"
 },
 {
 "amount":0,
-"attr":"minecraft:generic.attack_damage",
-"op":"ADDITION"
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_BASE"
 }
 ],
 "name":"Energized",
@@ -11206,16 +11298,6 @@
 "op":"MULTIPLY_BASE"
 },
 {
-"amount":1.5,
-"attr":"caelus:fall_flying",
-"op":"ADDITION"
-},
-{
-"amount":0.3,
-"attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_TOTAL"
-},
-{
 "amount":0.15,
 "attr":"irons_spellbooks:spell_resist",
 "op":"MULTIPLY_TOTAL"
@@ -11224,6 +11306,16 @@
 "amount":0.15,
 "attr":"irons_spellbooks:eldritch_spell_power",
 "op":"MULTIPLY_BASE"
+},
+{
+"amount":0.3,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":1.5,
+"attr":"caelus:fall_flying",
+"op":"ADDITION"
 }
 ],
 "name":"Black Flame Wings (Fake)",
@@ -11421,20 +11513,6 @@
 },
 {
 "cat":"beneficial",
-"color":338482,
-"desc":null,
-"icon":false,
-"id":"projectvibrantjourneys:sporadic_silence",
-"lic":"Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License",
-"mod":"Project: Vibrant Journeys",
-"mods":[],
-"name":"Sporadic Silence",
-"ns":"projectvibrantjourneys",
-"reg":true,
-"src":"game+lang+tex"
-},
-{
-"cat":"beneficial",
 "color":5970436,
 "desc":null,
 "icon":false,
@@ -11615,11 +11693,6 @@
 "mod":"revelationfix",
 "mods":[
 {
-"amount":-0.05,
-"attr":"goety_revelation:cast_duration",
-"op":"MULTIPLY_TOTAL"
-},
-{
 "amount":-0.025,
 "attr":"goety_revelation:spell_power",
 "op":"MULTIPLY_TOTAL"
@@ -11627,6 +11700,11 @@
 {
 "amount":-0.05,
 "attr":"goety_revelation:spell_cooldown",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":-0.05,
+"attr":"goety_revelation:cast_duration",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -11648,6 +11726,358 @@
 "ns":"revelationfix",
 "reg":true,
 "src":"game+lang"
+},
+{
+"cat":"harmful",
+"color":9127187,
+"desc":"Reduces the armor and armor toughness of the affected.",
+"icon":false,
+"id":"roacw:armor_crunch",
+"lic":"All Rights Reserved",
+"mod":"Remnants Of A Cruel World",
+"mods":[
+{
+"amount":-0.2,
+"attr":"minecraft:generic.armor_toughness",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":-10,
+"attr":"minecraft:generic.armor",
+"op":"ADDITION"
+}
+],
+"name":"Armor Crunch",
+"ns":"roacw",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"beneficial",
+"color":8571381,
+"desc":"Infuses you with increased armor, armor toughness, spell resistance, movement speed, attack damage and spell power. Also increases regeneration.",
+"icon":false,
+"id":"roacw:auric_charge",
+"lic":"All Rights Reserved",
+"mod":"Remnants Of A Cruel World",
+"mods":[
+{
+"amount":5,
+"attr":"minecraft:generic.attack_damage",
+"op":"ADDITION"
+},
+{
+"amount":0.5,
+"attr":"minecraft:generic.armor_toughness",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":0.5,
+"attr":"minecraft:generic.armor",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":0.10000000149011612,
+"attr":"irons_spellbooks:spell_power",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":0.20000000298023224,
+"attr":"irons_spellbooks:spell_resist",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":0.25,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_TOTAL"
+}
+],
+"name":"Auric Charge",
+"ns":"roacw",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"harmful",
+"color":9722673,
+"desc":"You are unable to revive with the Auric Tesla Armor!",
+"icon":false,
+"id":"roacw:auric_exhaustion",
+"lic":"All Rights Reserved",
+"mod":"Remnants Of A Cruel World",
+"mods":[],
+"name":"Auric Exhaustion",
+"ns":"roacw",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"harmful",
+"color":13938487,
+"desc":"Damage over time that increases if the target is moving. After the effect wears off, a bolt of lightning will strike them, scaling with Lightning Spell Power.",
+"icon":false,
+"id":"roacw:auric_rebuke",
+"lic":"All Rights Reserved",
+"mod":"Remnants Of A Cruel World",
+"mods":[],
+"name":"Auric Rebuke",
+"ns":"roacw",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"harmful",
+"color":16729344,
+"desc":"Minor damage over time. After reaching 10 stacks, the target explodes, dealing massive damage to it, and in an area.",
+"icon":false,
+"id":"roacw:dragonfire",
+"lic":"All Rights Reserved",
+"mod":"Remnants Of A Cruel World",
+"mods":[],
+"name":"Dragonfire",
+"ns":"roacw",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"harmful",
+"color":2167854,
+"desc":null,
+"icon":false,
+"id":"roacw:dread",
+"lic":"All Rights Reserved",
+"mod":"Remnants Of A Cruel World",
+"mods":[],
+"name":null,
+"ns":"roacw",
+"reg":true,
+"src":"game"
+},
+{
+"cat":"harmful",
+"color":9722673,
+"desc":"Reduces armor, armor toughness, movement speed, spell resistance, and regeneration. Deals damage over time.",
+"icon":false,
+"id":"roacw:elemental_mix",
+"lic":"All Rights Reserved",
+"mod":"Remnants Of A Cruel World",
+"mods":[
+{
+"amount":-0.2,
+"attr":"minecraft:generic.armor_toughness",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":-0.2,
+"attr":"minecraft:generic.armor",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":-0.2,
+"attr":"irons_spellbooks:spell_resist",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":-0.2,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_TOTAL"
+}
+],
+"name":"Elemental Mix",
+"ns":"roacw",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"harmful",
+"color":9722673,
+"desc":"Grants a small damage, spell power and speed buff.",
+"icon":false,
+"id":"roacw:evasion_scarf_buff",
+"lic":"All Rights Reserved",
+"mod":"Remnants Of A Cruel World",
+"mods":[
+{
+"amount":0.2,
+"attr":"minecraft:generic.attack_damage",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":0.2,
+"attr":"irons_spellbooks:spell_power",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":0.2,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_TOTAL"
+}
+],
+"name":"Evasion Scarf Buff",
+"ns":"roacw",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"harmful",
+"color":16724787,
+"desc":"Deals true damage to enemies, and deals x5 damage to bosses.",
+"icon":false,
+"id":"roacw:god_slayer_inferno",
+"lic":"All Rights Reserved",
+"mod":"Remnants Of A Cruel World",
+"mods":[],
+"name":"God Slayer Inferno",
+"ns":"roacw",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"harmful",
+"color":2359342,
+"desc":null,
+"icon":false,
+"id":"roacw:horrified",
+"lic":"All Rights Reserved",
+"mod":"Remnants Of A Cruel World",
+"mods":[],
+"name":null,
+"ns":"roacw",
+"reg":true,
+"src":"game+tex"
+},
+{
+"cat":"beneficial",
+"color":13938487,
+"desc":"Increase to all major stats, along with increase regeneration, mana regeneration, and overheal.",
+"icon":false,
+"id":"roacw:indulgence",
+"lic":"All Rights Reserved",
+"mod":"Remnants Of A Cruel World",
+"mods":[
+{
+"amount":0.1,
+"attr":"irons_spellbooks:mana_regen",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":15,
+"attr":"minecraft:generic.attack_damage",
+"op":"ADDITION"
+},
+{
+"amount":10,
+"attr":"minecraft:generic.armor",
+"op":"ADDITION"
+},
+{
+"amount":0.1,
+"attr":"irons_spellbooks:spell_power",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":0.2,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_TOTAL"
+}
+],
+"name":"Indulgence",
+"ns":"roacw",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"beneficial",
+"color":5025616,
+"desc":"Grants increased magic projectile damage and speed.",
+"icon":false,
+"id":"roacw:pestilence_cloak_buff",
+"lic":"All Rights Reserved",
+"mod":"Remnants Of A Cruel World",
+"mods":[
+{
+"amount":0.5,
+"attr":"gtbcs_spell_lib:magic_projectile_damage",
+"op":"ADDITION"
+},
+{
+"amount":0.2,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_TOTAL"
+}
+],
+"name":"Pestilence Shroud",
+"ns":"roacw",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"harmful",
+"color":6736998,
+"desc":"Deals damage over time scaling with Nature Spell Power, and spreads the effect after the afflicted perishes.",
+"icon":false,
+"id":"roacw:plague",
+"lic":"All Rights Reserved",
+"mod":"Remnants Of A Cruel World",
+"mods":[],
+"name":"Plague",
+"ns":"roacw",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"beneficial",
+"color":15787660,
+"desc":"Blesses the affected with increased armor, and after effect fades, heals the affected.",
+"icon":false,
+"id":"roacw:sanctified_bedrock",
+"lic":"All Rights Reserved",
+"mod":"Remnants Of A Cruel World",
+"mods":[
+{
+"amount":10,
+"attr":"minecraft:generic.armor",
+"op":"ADDITION"
+}
+],
+"name":"Earthen Protection",
+"ns":"roacw",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"harmful",
+"color":9722673,
+"desc":"Reduces regeneration by 20% and deals damage over time.",
+"icon":false,
+"id":"roacw:shadowflame",
+"lic":"All Rights Reserved",
+"mod":"Remnants Of A Cruel World",
+"mods":[],
+"name":"Shadowflame",
+"ns":"roacw",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"harmful",
+"color":1780298,
+"desc":"Minor damage over time. Each stack reduces movement speed by 25%.",
+"icon":false,
+"id":"roacw:voidfrost",
+"lic":"All Rights Reserved",
+"mod":"Remnants Of A Cruel World",
+"mods":[
+{
+"amount":-0.25,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_TOTAL"
+}
+],
+"name":"Voidfrost",
+"ns":"roacw",
+"reg":true,
+"src":"game+lang+tex"
 },
 {
 "cat":"beneficial",
@@ -11755,23 +12185,8 @@
 "mod":"RunicLib",
 "mods":[
 {
-"amount":1,
-"attr":"minecraft:horse.jump_strength",
-"op":"ADDITION"
-},
-{
-"amount":1,
-"attr":"minecraft:generic.luck",
-"op":"ADDITION"
-},
-{
-"amount":0.02,
-"attr":"minecraft:generic.movement_speed",
-"op":"ADDITION"
-},
-{
 "amount":2,
-"attr":"minecraft:generic.armor",
+"attr":"minecraft:generic.max_health",
 "op":"ADDITION"
 },
 {
@@ -11780,8 +12195,23 @@
 "op":"ADDITION"
 },
 {
+"amount":1,
+"attr":"minecraft:horse.jump_strength",
+"op":"ADDITION"
+},
+{
 "amount":2,
-"attr":"minecraft:generic.max_health",
+"attr":"minecraft:generic.armor",
+"op":"ADDITION"
+},
+{
+"amount":0.02,
+"attr":"minecraft:generic.movement_speed",
+"op":"ADDITION"
+},
+{
+"amount":1,
+"attr":"minecraft:generic.luck",
 "op":"ADDITION"
 }
 ],
@@ -11800,23 +12230,8 @@
 "mod":"RunicLib",
 "mods":[
 {
-"amount":-1,
-"attr":"minecraft:horse.jump_strength",
-"op":"ADDITION"
-},
-{
-"amount":-1,
-"attr":"minecraft:generic.luck",
-"op":"ADDITION"
-},
-{
-"amount":-0.02,
-"attr":"minecraft:generic.movement_speed",
-"op":"ADDITION"
-},
-{
 "amount":-2,
-"attr":"minecraft:generic.armor",
+"attr":"minecraft:generic.max_health",
 "op":"ADDITION"
 },
 {
@@ -11825,8 +12240,23 @@
 "op":"ADDITION"
 },
 {
+"amount":-1,
+"attr":"minecraft:horse.jump_strength",
+"op":"ADDITION"
+},
+{
 "amount":-2,
-"attr":"minecraft:generic.max_health",
+"attr":"minecraft:generic.armor",
+"op":"ADDITION"
+},
+{
+"amount":-0.02,
+"attr":"minecraft:generic.movement_speed",
+"op":"ADDITION"
+},
+{
+"amount":-1,
+"attr":"minecraft:generic.luck",
 "op":"ADDITION"
 }
 ],
@@ -12236,13 +12666,13 @@
 "mod":"Simply More",
 "mods":[
 {
-"amount":-0.01,
-"attr":"minecraft:generic.movement_speed",
+"amount":-1,
+"attr":"minecraft:generic.attack_damage",
 "op":"ADDITION"
 },
 {
-"amount":-1,
-"attr":"minecraft:generic.attack_damage",
+"amount":-0.01,
+"attr":"minecraft:generic.movement_speed",
 "op":"ADDITION"
 }
 ],
@@ -12300,13 +12730,13 @@
 "mod":"Simply More",
 "mods":[
 {
-"amount":-0.03,
-"attr":"minecraft:generic.movement_speed",
+"amount":-3,
+"attr":"minecraft:generic.attack_damage",
 "op":"ADDITION"
 },
 {
-"amount":-3,
-"attr":"minecraft:generic.attack_damage",
+"amount":-0.03,
+"attr":"minecraft:generic.movement_speed",
 "op":"ADDITION"
 }
 ],
@@ -12435,13 +12865,13 @@
 "mod":"Simply More",
 "mods":[
 {
-"amount":0.04,
-"attr":"minecraft:generic.movement_speed",
+"amount":1.5,
+"attr":"minecraft:generic.attack_damage",
 "op":"ADDITION"
 },
 {
-"amount":1.5,
-"attr":"minecraft:generic.attack_damage",
+"amount":0.04,
+"attr":"minecraft:generic.movement_speed",
 "op":"ADDITION"
 }
 ],
@@ -12479,13 +12909,13 @@
 "op":"ADDITION"
 },
 {
-"amount":10,
-"attr":"minecraft:generic.armor",
+"amount":-9999,
+"attr":"minecraft:generic.attack_damage",
 "op":"ADDITION"
 },
 {
-"amount":-9999,
-"attr":"minecraft:generic.attack_damage",
+"amount":10,
+"attr":"minecraft:generic.armor",
 "op":"ADDITION"
 }
 ],
@@ -12557,13 +12987,13 @@
 "op":"ADDITION"
 },
 {
-"amount":10,
-"attr":"minecraft:generic.armor",
+"amount":-9999,
+"attr":"minecraft:generic.attack_damage",
 "op":"ADDITION"
 },
 {
-"amount":-9999,
-"attr":"minecraft:generic.attack_damage",
+"amount":10,
+"attr":"minecraft:generic.armor",
 "op":"ADDITION"
 }
 ],
@@ -12807,13 +13237,13 @@
 "mod":"Simply Swords",
 "mods":[
 {
-"amount":85,
-"attr":"minecraft:generic.knockback_resistance",
+"amount":-0.01,
+"attr":"minecraft:generic.armor",
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":-0.01,
-"attr":"minecraft:generic.armor",
+"amount":85,
+"attr":"minecraft:generic.knockback_resistance",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -12880,13 +13310,13 @@
 "mod":"Simply Swords",
 "mods":[
 {
-"amount":85,
-"attr":"minecraft:generic.knockback_resistance",
+"amount":-0.01,
+"attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":-0.01,
-"attr":"minecraft:generic.movement_speed",
+"amount":85,
+"attr":"minecraft:generic.knockback_resistance",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -13057,14 +13487,14 @@
 "mod":"Simply Swords",
 "mods":[
 {
-"amount":1,
-"attr":"minecraft:generic.knockback_resistance",
-"op":"ADDITION"
-},
-{
 "amount":0.95,
 "attr":"minecraft:generic.attack_damage",
 "op":"MULTIPLY_TOTAL"
+},
+{
+"amount":1,
+"attr":"minecraft:generic.knockback_resistance",
+"op":"ADDITION"
 }
 ],
 "name":"Ribboncleave",
@@ -13274,11 +13704,6 @@
 "mod":"SomakeSpells",
 "mods":[
 {
-"amount":0.05000000074505806,
-"attr":"irons_spellbooks:holy_spell_power",
-"op":"MULTIPLY_TOTAL"
-},
-{
 "amount":0.15000000596046448,
 "attr":"attributeslib:healing_received",
 "op":"ADDITION"
@@ -13286,6 +13711,11 @@
 {
 "amount":-0.15,
 "attr":"irons_spellbooks:blood_spell_power",
+"op":"MULTIPLY_TOTAL"
+},
+{
+"amount":0.05000000074505806,
+"attr":"irons_spellbooks:holy_spell_power",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -13337,13 +13767,13 @@
 "op":"ADDITION"
 },
 {
-"amount":-0.15,
-"attr":"irons_spellbooks:holy_spell_power",
+"amount":0.05000000074505806,
+"attr":"irons_spellbooks:blood_spell_power",
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":0.05000000074505806,
-"attr":"irons_spellbooks:blood_spell_power",
+"amount":-0.15,
+"attr":"irons_spellbooks:holy_spell_power",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -13388,11 +13818,31 @@
 },
 {
 "amount":5,
-"attr":"attributeslib:fire_damage",
+"attr":"somakespells:fire_damage",
 "op":"ADDITION"
 }
 ],
 "name":"Combustioned",
+"ns":"somakespells",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"harmful",
+"color":8064280,
+"desc":null,
+"icon":false,
+"id":"somakespells:crimson_root",
+"lic":"All Rights Reserved",
+"mod":"SomakeSpells",
+"mods":[
+{
+"amount":-1,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_TOTAL"
+}
+],
+"name":"Crimson Root",
 "ns":"somakespells",
 "reg":true,
 "src":"game+lang+tex"
@@ -13410,6 +13860,36 @@
 "ns":"somakespells",
 "reg":true,
 "src":"game+lang"
+},
+{
+"cat":"beneficial",
+"color":16773800,
+"desc":null,
+"icon":false,
+"id":"somakespells:custodia_caeli_blessing",
+"lic":"All Rights Reserved",
+"mod":"SomakeSpells",
+"mods":[
+{
+"amount":0.2,
+"attr":"minecraft:generic.max_health",
+"op":"MULTIPLY_BASE"
+},
+{
+"amount":0.5,
+"attr":"minecraft:generic.armor_toughness",
+"op":"ADDITION"
+},
+{
+"amount":1,
+"attr":"minecraft:generic.armor",
+"op":"ADDITION"
+}
+],
+"name":"Custodia Caeli Blessing",
+"ns":"somakespells",
+"reg":true,
+"src":"game+lang+tex"
 },
 {
 "cat":"beneficial",
@@ -13526,12 +14006,12 @@
 "mods":[
 {
 "amount":0.05000000074505806,
-"attr":"irons_spellbooks:evocation_spell_power",
+"attr":"irons_spellbooks:summon_damage",
 "op":"MULTIPLY_TOTAL"
 },
 {
 "amount":0.05000000074505806,
-"attr":"irons_spellbooks:summon_damage",
+"attr":"irons_spellbooks:evocation_spell_power",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -13564,17 +14044,31 @@
 "mod":"SomakeSpells",
 "mods":[
 {
+"amount":5,
+"attr":"somakespells:fire_damage",
+"op":"ADDITION"
+},
+{
 "amount":0.05000000074505806,
 "attr":"somakespells:infernal_fire_spell_power",
 "op":"MULTIPLY_TOTAL"
-},
-{
-"amount":5,
-"attr":"attributeslib:fire_damage",
-"op":"ADDITION"
 }
 ],
 "name":"Infernal Combustioned",
+"ns":"somakespells",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"harmful",
+"color":7844643,
+"desc":null,
+"icon":false,
+"id":"somakespells:infernal_fire",
+"lic":"All Rights Reserved",
+"mod":"SomakeSpells",
+"mods":[],
+"name":"Infernal Fire",
 "ns":"somakespells",
 "reg":true,
 "src":"game+lang+tex"
@@ -13617,6 +14111,11 @@
 "mod":"SomakeSpells",
 "mods":[
 {
+"amount":0.10000000149011612,
+"attr":"attributeslib:arrow_velocity",
+"op":"ADDITION"
+},
+{
 "amount":0.05000000074505806,
 "attr":"irons_spellbooks:nature_spell_power",
 "op":"MULTIPLY_TOTAL"
@@ -13624,11 +14123,6 @@
 {
 "amount":0.30000001192092896,
 "attr":"attributeslib:arrow_damage",
-"op":"ADDITION"
-},
-{
-"amount":0.10000000149011612,
-"attr":"attributeslib:arrow_velocity",
 "op":"ADDITION"
 }
 ],
@@ -13647,17 +14141,37 @@
 "mod":"SomakeSpells",
 "mods":[
 {
-"amount":5,
-"attr":"attributeslib:cold_damage",
-"op":"ADDITION"
-},
-{
 "amount":0.05000000074505806,
 "attr":"irons_spellbooks:ice_spell_power",
 "op":"MULTIPLY_TOTAL"
+},
+{
+"amount":5,
+"attr":"somakespells:ice_damage",
+"op":"ADDITION"
 }
 ],
 "name":"Permafrost",
+"ns":"somakespells",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"beneficial",
+"color":11671588,
+"desc":null,
+"icon":false,
+"id":"somakespells:red_soul",
+"lic":"All Rights Reserved",
+"mod":"SomakeSpells",
+"mods":[
+{
+"amount":0.25,
+"attr":"irons_spellbooks:evocation_spell_power",
+"op":"MULTIPLY_TOTAL"
+}
+],
+"name":"Red Soul",
 "ns":"somakespells",
 "reg":true,
 "src":"game+lang+tex"
@@ -13678,6 +14192,20 @@
 },
 {
 "cat":"beneficial",
+"color":8001330,
+"desc":null,
+"icon":false,
+"id":"somakespells:rose_secret",
+"lic":"All Rights Reserved",
+"mod":"SomakeSpells",
+"mods":[],
+"name":"The Rose's Secret",
+"ns":"somakespells",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"beneficial",
 "color":5227511,
 "desc":null,
 "icon":false,
@@ -13686,14 +14214,14 @@
 "mod":"SomakeSpells",
 "mods":[
 {
+"amount":5,
+"attr":"somakespells:fire_damage",
+"op":"ADDITION"
+},
+{
 "amount":0.05000000074505806,
 "attr":"somakespells:soul_fire_spell_power",
 "op":"MULTIPLY_TOTAL"
-},
-{
-"amount":5,
-"attr":"attributeslib:fire_damage",
-"op":"ADDITION"
 }
 ],
 "name":"Soul Combustioned",
@@ -13710,10 +14238,44 @@
 "lic":"All Rights Reserved",
 "mod":"SomakeSpells",
 "mods":[],
-"name":null,
+"name":"Soul Fire",
 "ns":"somakespells",
 "reg":true,
-"src":"game+tex"
+"src":"game+lang+tex"
+},
+{
+"cat":"beneficial",
+"color":5031875,
+"desc":null,
+"icon":false,
+"id":"somakespells:spectral_rondo",
+"lic":"All Rights Reserved",
+"mod":"SomakeSpells",
+"mods":[],
+"name":"Spectral Rondo",
+"ns":"somakespells",
+"reg":true,
+"src":"game+lang"
+},
+{
+"cat":"beneficial",
+"color":6002608,
+"desc":null,
+"icon":false,
+"id":"somakespells:spirit_empowerment",
+"lic":"All Rights Reserved",
+"mod":"SomakeSpells",
+"mods":[
+{
+"amount":0.05000000074505806,
+"attr":"irons_spellbooks:evocation_spell_power",
+"op":"MULTIPLY_TOTAL"
+}
+],
+"name":"Spirit Empowerment",
+"ns":"somakespells",
+"reg":true,
+"src":"game+lang+tex"
 },
 {
 "cat":"beneficial",
@@ -13725,13 +14287,13 @@
 "mod":"SomakeSpells",
 "mods":[
 {
-"amount":0.05000000074505806,
-"attr":"traveloptics:aqua_spell_power",
+"amount":0.5,
+"attr":"forge:swim_speed",
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":0.5,
-"attr":"forge:swim_speed",
+"amount":0.05000000074505806,
+"attr":"traveloptics:aqua_spell_power",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -13741,31 +14303,15 @@
 "src":"game+lang+tex"
 },
 {
-"cat":"neutral",
-"color":255,
+"cat":"beneficial",
+"color":11149336,
 "desc":null,
 "icon":false,
-"id":"somakespells:wet",
+"id":"somakespells:winged_ruin",
 "lic":"All Rights Reserved",
 "mod":"SomakeSpells",
-"mods":[
-{
-"amount":-0.025,
-"attr":"irons_spellbooks:ice_magic_resist",
-"op":"ADDITION"
-},
-{
-"amount":-0.05,
-"attr":"irons_spellbooks:lightning_magic_resist",
-"op":"ADDITION"
-},
-{
-"amount":0.05,
-"attr":"irons_spellbooks:fire_magic_resist",
-"op":"ADDITION"
-}
-],
-"name":"Wet",
+"mods":[],
+"name":"Winged Ruin",
 "ns":"somakespells",
 "reg":true,
 "src":"game+lang+tex"
@@ -14172,14 +14718,14 @@
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":1,
-"attr":"minecraft:generic.knockback_resistance",
-"op":"ADDITION"
-},
-{
 "amount":-100,
 "attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
+},
+{
+"amount":1,
+"attr":"minecraft:generic.knockback_resistance",
+"op":"ADDITION"
 }
 ],
 "name":"Birt'd",
@@ -14284,14 +14830,14 @@
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":1,
-"attr":"minecraft:generic.knockback_resistance",
-"op":"ADDITION"
-},
-{
 "amount":-100,
 "attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
+},
+{
+"amount":1,
+"attr":"minecraft:generic.knockback_resistance",
+"op":"ADDITION"
 }
 ],
 "name":"Stuck",
@@ -14309,9 +14855,9 @@
 "mod":"Species",
 "mods":[
 {
-"amount":-0.15000000596046448,
-"attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_TOTAL"
+"amount":4,
+"attr":"minecraft:generic.max_health",
+"op":"ADDITION"
 },
 {
 "amount":3,
@@ -14319,9 +14865,9 @@
 "op":"ADDITION"
 },
 {
-"amount":4,
-"attr":"minecraft:generic.max_health",
-"op":"ADDITION"
+"amount":-0.15000000596046448,
+"attr":"minecraft:generic.movement_speed",
+"op":"MULTIPLY_TOTAL"
 }
 ],
 "name":"Tanked",
@@ -15153,18 +15699,7 @@
 "id":"traveloptics:abyssal_strike",
 "lic":"All Rights Reserved",
 "mod":"T.O Magic 'n Extras",
-"mods":[
-{
-"amount":0.06,
-"attr":"attributeslib:crit_chance",
-"op":"ADDITION"
-},
-{
-"amount":0.015,
-"attr":"attributeslib:crit_damage",
-"op":"ADDITION"
-}
-],
+"mods":[],
 "name":"Abyssal Strike",
 "ns":"traveloptics",
 "reg":true,
@@ -15200,25 +15735,20 @@
 },
 {
 "cat":"beneficial",
-"color":0,
-"desc":"Grants true invisibility, greatly increases movement speed and attack damage. The effect is removed after the first attack.",
+"color":7787510,
+"desc":"As the name suggests...",
 "icon":false,
-"id":"traveloptics:assassin",
+"id":"traveloptics:aqua_spell_power",
 "lic":"All Rights Reserved",
 "mod":"T.O Magic 'n Extras",
 "mods":[
 {
 "amount":0.05,
-"attr":"minecraft:generic.movement_speed",
-"op":"MULTIPLY_TOTAL"
-},
-{
-"amount":0.1,
-"attr":"minecraft:generic.attack_damage",
-"op":"MULTIPLY_TOTAL"
+"attr":"traveloptics:aqua_spell_power",
+"op":"MULTIPLY_BASE"
 }
 ],
-"name":"Assassin",
+"name":"Aqua Empowerment",
 "ns":"traveloptics",
 "reg":true,
 "src":"game+lang+tex"
@@ -15280,6 +15810,20 @@
 "src":"game+lang+tex"
 },
 {
+"cat":"beneficial",
+"color":2263842,
+"desc":"Timer effect for The Beast Beneath spell",
+"icon":false,
+"id":"traveloptics:beast_beneath",
+"lic":"All Rights Reserved",
+"mod":"T.O Magic 'n Extras",
+"mods":[],
+"name":"Beast Beneath",
+"ns":"traveloptics",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
 "cat":"neutral",
 "color":0,
 "desc":"Affected get their magic suppressed for the entire duration, they can melee attack.",
@@ -15314,26 +15858,6 @@
 "src":"game+lang+tex"
 },
 {
-"cat":"beneficial",
-"color":9636843,
-"desc":"Grants bonus attack speed.",
-"icon":false,
-"id":"traveloptics:consume",
-"lic":"All Rights Reserved",
-"mod":"T.O Magic 'n Extras",
-"mods":[
-{
-"amount":0.05,
-"attr":"minecraft:generic.attack_speed",
-"op":"MULTIPLY_BASE"
-}
-],
-"name":"Consume",
-"ns":"traveloptics",
-"reg":true,
-"src":"game+lang+tex"
-},
-{
 "cat":"harmful",
 "color":0,
 "desc":"Reduces resistance to fire spells and corrodes armor.",
@@ -15343,13 +15867,13 @@
 "mod":"T.O Magic 'n Extras",
 "mods":[
 {
-"amount":-0.025,
-"attr":"minecraft:generic.armor",
+"amount":-0.05,
+"attr":"irons_spellbooks:fire_magic_resist",
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":-0.05,
-"attr":"irons_spellbooks:fire_magic_resist",
+"amount":-0.025,
+"attr":"minecraft:generic.armor",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -15371,6 +15895,26 @@
 "ns":"traveloptics",
 "reg":true,
 "src":"game"
+},
+{
+"cat":"beneficial",
+"color":16746269,
+"desc":"As the name suggests...",
+"icon":false,
+"id":"traveloptics:fire_spell_power",
+"lic":"All Rights Reserved",
+"mod":"T.O Magic 'n Extras",
+"mods":[
+{
+"amount":0.05,
+"attr":"irons_spellbooks:fire_spell_power",
+"op":"MULTIPLY_BASE"
+}
+],
+"name":"Fire Empowerment",
+"ns":"traveloptics",
+"reg":true,
+"src":"game+lang+tex"
 },
 {
 "cat":"beneficial",
@@ -15424,13 +15968,13 @@
 "mod":"T.O Magic 'n Extras",
 "mods":[
 {
-"amount":2,
-"attr":"forge:entity_gravity",
+"amount":-1,
+"attr":"minecraft:generic.movement_speed",
 "op":"MULTIPLY_TOTAL"
 },
 {
-"amount":-1,
-"attr":"minecraft:generic.movement_speed",
+"amount":2,
+"attr":"forge:entity_gravity",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -15454,6 +15998,26 @@
 "src":"game+lang+tex"
 },
 {
+"cat":"harmful",
+"color":7048739,
+"desc":"Reduces healing received",
+"icon":false,
+"id":"traveloptics:lesser_irradiated",
+"lic":"All Rights Reserved",
+"mod":"T.O Magic 'n Extras",
+"mods":[
+{
+"amount":-0.1,
+"attr":"gtbcs_spell_lib:healing_received",
+"op":"MULTIPLY_TOTAL"
+}
+],
+"name":"Lesser Irradiated",
+"ns":"traveloptics",
+"reg":true,
+"src":"game+lang"
+},
+{
 "cat":"beneficial",
 "color":16711680,
 "desc":"Splits incoming burst damage into four parts, dealt over 8 seconds instead of instantly.",
@@ -15468,6 +16032,26 @@
 "src":"game+lang+tex"
 },
 {
+"cat":"harmful",
+"color":4886754,
+"desc":"Reduces maximum mana",
+"icon":false,
+"id":"traveloptics:mana_wither",
+"lic":"All Rights Reserved",
+"mod":"T.O Magic 'n Extras",
+"mods":[
+{
+"amount":-0.1,
+"attr":"irons_spellbooks:max_mana",
+"op":"MULTIPLY_TOTAL"
+}
+],
+"name":"Mana Wither",
+"ns":"traveloptics",
+"reg":true,
+"src":"game+lang"
+},
+{
 "cat":"beneficial",
 "color":0,
 "desc":"Summons Ignis fireballs to rain down from the sky. If the caster's health falls below 50%, the fireballs transform into soul-fired projectiles.",
@@ -15477,6 +16061,26 @@
 "mod":"T.O Magic 'n Extras",
 "mods":[],
 "name":"Meteor Storm",
+"ns":"traveloptics",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"beneficial",
+"color":7591680,
+"desc":"As the name suggests...",
+"icon":false,
+"id":"traveloptics:nature_spell_power",
+"lic":"All Rights Reserved",
+"mod":"T.O Magic 'n Extras",
+"mods":[
+{
+"amount":0.05,
+"attr":"irons_spellbooks:nature_spell_power",
+"op":"MULTIPLY_BASE"
+}
+],
+"name":"Nature Empowerment",
 "ns":"traveloptics",
 "reg":true,
 "src":"game+lang+tex"
@@ -15526,7 +16130,7 @@
 {
 "cat":"beneficial",
 "color":10423267,
-"desc":"Increases Attack damage, Spell power, Arrow damage.",
+"desc":"Increases Attack damage, Spell power, Magic projectile damage.",
 "icon":false,
 "id":"traveloptics:phantom_rage",
 "lic":"All Rights Reserved",
@@ -15534,7 +16138,7 @@
 "mods":[
 {
 "amount":0.15,
-"attr":"irons_spellbooks:spell_power",
+"attr":"gtbcs_spell_lib:magic_projectile_damage",
 "op":"MULTIPLY_BASE"
 },
 {
@@ -15544,7 +16148,7 @@
 },
 {
 "amount":0.15,
-"attr":"attributeslib:arrow_damage",
+"attr":"irons_spellbooks:spell_power",
 "op":"MULTIPLY_BASE"
 }
 ],
@@ -15597,6 +16201,20 @@
 "mod":"T.O Magic 'n Extras",
 "mods":[],
 "name":"Reversal",
+"ns":"traveloptics",
+"reg":true,
+"src":"game+lang+tex"
+},
+{
+"cat":"beneficial",
+"color":65535,
+"desc":"Grants invulnerability window of Reversal.",
+"icon":false,
+"id":"traveloptics:reversal_invulnerability",
+"lic":"All Rights Reserved",
+"mod":"T.O Magic 'n Extras",
+"mods":[],
+"name":"Reversal Helper",
 "ns":"traveloptics",
 "reg":true,
 "src":"game+lang+tex"
@@ -15693,6 +16311,31 @@
 },
 {
 "cat":"beneficial",
+"color":16770650,
+"desc":"Grants spell crit rate and crit dmg",
+"icon":false,
+"id":"traveloptics:trilune_accord",
+"lic":"All Rights Reserved",
+"mod":"T.O Magic 'n Extras",
+"mods":[
+{
+"amount":0.05,
+"attr":"gtbcs_spell_lib:spell_crit_damage",
+"op":"MULTIPLY_BASE"
+},
+{
+"amount":0.025,
+"attr":"gtbcs_spell_lib:spell_crit_chance",
+"op":"MULTIPLY_BASE"
+}
+],
+"name":"Trilune Accord",
+"ns":"traveloptics",
+"reg":true,
+"src":"game+lang"
+},
+{
+"cat":"beneficial",
 "color":10423267,
 "desc":"While affected, Damage dealt by the summon heals you, and your damage heals the summon in return. If you die while tethered, the linked summon is sacrificed to restore you with 8hp",
 "icon":false,
@@ -15743,13 +16386,13 @@
 "mod":"T.O Magic 'n Extras",
 "mods":[
 {
-"amount":-0.025,
-"attr":"irons_spellbooks:ice_magic_resist",
+"amount":-0.05,
+"attr":"irons_spellbooks:lightning_magic_resist",
 "op":"MULTIPLY_TOTAL"
 },
 {
 "amount":-0.05,
-"attr":"irons_spellbooks:lightning_magic_resist",
+"attr":"irons_spellbooks:ice_magic_resist",
 "op":"MULTIPLY_TOTAL"
 }
 ],
@@ -15757,6 +16400,20 @@
 "ns":"traveloptics",
 "reg":true,
 "src":"game+lang+tex"
+},
+{
+"cat":"harmful",
+"color":8388736,
+"desc":"Helper effect for Zaevorath's Feast attack",
+"icon":false,
+"id":"traveloptics:zaevorath_devour",
+"lic":"All Rights Reserved",
+"mod":"T.O Magic 'n Extras",
+"mods":[],
+"name":"Zaevorath Devour",
+"ns":"traveloptics",
+"reg":true,
+"src":"game+lang"
 },
 {
 "cat":"harmful",
@@ -16221,6 +16878,9 @@
 "brutality:lightbound",
 "brutality:mana_frugality",
 "brutality:nyxium_fire",
+"cataclysm:dragon_wound",
+"cataclysm:lightning_hex",
+"cataclysm:over_gravity",
 "celestial_core:destined_death",
 "celestial_core:freeze",
 "celestial_core:revenge",
@@ -16233,6 +16893,7 @@
 "cofh_core:redergized",
 "composite_material:tenacity",
 "dungeonsdelight:rotgut",
+"duration:infinite",
 "goety:aging",
 "goety:bats",
 "goety:bees",
@@ -16270,24 +16931,19 @@
 "goety:ringed_bark",
 "goety:saturation",
 "goety:shear",
+"goety:slimy",
 "goety:snow",
-"goety:soul_burn",
 "goety:strip",
 "goety:sweet_thorns",
 "goety:thorn_trap",
 "goety:transpose",
 "goety:webbed",
-"goety_revelation:counterspell",
-"goety_revelation:quietus",
 "goetyawaken:cursed",
 "goetyawaken:sapped",
 "goetyawaken:stunned",
 "goetyawaken:void_touched",
 "goetyawaken:wane",
 "goetyawaken:windrider",
-"goetyawaken:双倍伤害",
-"goetyawaken:快速攻击",
-"goetyawaken:虚空强袭",
 "gtbcs_geomancy_plus:description",
 "hazennstuff:archer_set_bonus",
 "hazennstuff:cooldown_reset",
@@ -16309,6 +16965,10 @@
 "irons_spellbooks:blood_slashed",
 "irons_spellbooks:enchanted_ward",
 "irons_spellbooks:ice_spider_lure",
+"kindofniceweapon:check",
+"kindofniceweapon:check_2",
+"kindofniceweapon:check_3",
+"kindofniceweapon:slow",
 "l2complements:prudence",
 "l2complements:terror_token",
 "l2complements:terror_token_pre",
@@ -16327,7 +16987,6 @@
 "macabre:dreadeffect",
 "mahoutsukai:mahoutsukai",
 "mahoutsukai:treasury_projection_gauntlet",
-"minecraft:infinite",
 "netherexp:encumbered_speed",
 "netherexp:hallucination",
 "peyroscythe:frost_fog_mark",
@@ -16337,13 +16996,15 @@
 "peyroscythe:summon_blaze_timer",
 "refined_mod:wolf_timer",
 "relics:effects/stun_star",
+"roacw:brimstone_flames",
 "runiclib:trippy",
 "simplyswords:omen",
 "simplyswords:voidhunger",
 "simplyswords:watcher",
+"somakespells:render_rush",
 "somakespells:soul_dash",
-"somakespells:spirit_empowerment",
 "somakespells:symmetry_empowerment",
+"somakespells:wet",
 "terramity:active_ability_cooldown",
 "terramity:archangel_halo",
 "terramity:armor_ability_cooldown",
@@ -16363,13 +17024,16 @@
 "terramity:universal_transcendence_small",
 "terramity:vulnerable_effect",
 "terramity:warp_whistle",
+"thermal:fortune_revealed",
 "traveloptics:abyssal_curse",
 "traveloptics:aptrgangr_timer",
 "traveloptics:aqua_missiles_hover",
+"traveloptics:assassin",
 "traveloptics:atlatitan_timer",
 "traveloptics:berserk",
 "traveloptics:blazing_brand",
 "traveloptics:clawdian_timer",
+"traveloptics:consume",
 "traveloptics:cursed_revenants_timer",
 "traveloptics:desert_dweller_timer",
 "traveloptics:ender_golem_timer",
